@@ -1,6 +1,8 @@
 <script>
 (() => {
   const toc = document.querySelector(".book-toc .book-toc-content");
+  const mobileToc = document.querySelector(".book-header aside");
+  const tocControl = document.getElementById("toc-control");
   const article = document.querySelector(".book-article");
 
   if (!toc || !article) {
@@ -97,6 +99,7 @@
     link.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       selectHash(link.hash);
+      if (tocControl && mobileToc?.contains(link)) tocControl.checked = false;
     });
   }
 
@@ -128,3 +131,4 @@
 })();
 </script>
 <script defer src="{{ (resources.Get "search-navigation.js" | resources.Fingerprint).RelPermalink }}"></script>
+<script defer src="{{ (resources.Get "mobile-header.js" | resources.Fingerprint).RelPermalink }}"></script>

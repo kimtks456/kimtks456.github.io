@@ -1,0 +1,5 @@
+{{ partial "docs/inject/toc-before" . }}
+{{ $label := partial "docs/text/i18n" "Table of Contents" | htmlEscape }}
+{{ $nav := printf "<nav aria-label=%q>" $label }}
+{{ replace .TableOfContents `<nav id="TableOfContents">` $nav 1 | safeHTML }}
+{{ partial "docs/inject/toc-after" . }}

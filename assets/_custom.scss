@@ -104,6 +104,46 @@ pre code {
   scroll-margin-top: 33.333vh;
 }
 
+@media screen and (max-width: $mobile-breakpoint) {
+  .book-page > .book-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding-block: 0.5rem;
+    background: var(--body-background);
+    border-block-end: 1px solid var(--gray-200);
+    transition: transform 160ms ease;
+
+    label {
+      display: grid;
+      place-items: center;
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      cursor: pointer;
+    }
+
+    aside {
+      max-block-size: 55vh;
+      overflow-y: auto;
+    }
+  }
+
+  .book-page > .book-header.book-header-offscreen {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  #menu-control:checked ~ main .book-header {
+    z-index: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-page > .book-header {
+    transition: none;
+  }
+}
+
 .book-toc .book-toc-content {
   padding-inline: 0.5rem;
 }

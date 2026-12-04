@@ -1,0 +1,36 @@
+(() => {
+  const header = document.querySelector(".book-page > .book-header");
+  const menu = document.getElementById("menu-control");
+  const toc = document.getElementById("toc-control");
+  if (!header || !menu || !toc) return;
+
+  const threshold = 12;
+  let reference = Math.max(0, window.scrollY);
+  let frame = 0;
+
+  const showHeader = () => {
+    header.classList.remove("book-header-offscreen");
+    reference = Math.max(0, window.scrollY);
+  };
+
+  const update = () => {
+    frame = 0;
+    const current = Math.max(0, window.scrollY);
+    if (!header.offsetHeight || current <= threshold || menu.checked || toc.checked) {
+      showHeader();
+      return;
+    }
+
+    const delta = current - reference;
+    if (Math.abs(delta) < threshold) return;
+    header.classList.toggle("book-header-offscreen", delta > 0);
+    reference = current;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener("resize", showHeader);
+  menu.addEventListener("change", showHeader);
+  toc.addEventListener("change", showHeader);
+})();
