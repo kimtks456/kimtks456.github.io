@@ -40,6 +40,16 @@
       showHeader();
     }
   });
+  for (const control of [menu, toc]) {
+    for (const label of control.labels) {
+      label.addEventListener("click", (event) => {
+        event.preventDefault();
+        control.checked = !control.checked;
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
+  }
+
   menu.addEventListener("change", () => {
     if (menu.checked) toc.checked = false;
     showHeader();
