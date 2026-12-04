@@ -44,6 +44,13 @@
     dismissed = false;
     syncResults();
   });
+  const searchBox = input.closest(".book-search");
+  document.addEventListener("pointerdown", (event) => {
+    if (!dismissed && input.value.trim() && searchBox && !searchBox.contains(event.target)) {
+      dismissed = true;
+      syncResults();
+    }
+  });
 
   const navigationKeys = ["ArrowDown", "ArrowUp", "Enter"];
   input.addEventListener("keydown", (event) => {

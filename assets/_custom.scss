@@ -218,11 +218,10 @@ pre code {
 }
 
 .book-menu .book-search:has(#book-search-results:not([hidden]) > li, .book-search-status:not(:empty)) {
-  border: 1px solid var(--gray-500);
-  border-radius: var(--border-radius);
+  z-index: 1;
 
   input {
-    border-color: transparent;
+    border-block-end-color: transparent;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
@@ -231,14 +230,20 @@ pre code {
     outline: none;
   }
 
-  &:has(input:focus-visible) {
-    outline: 2px solid var(--color-link);
-    outline-offset: 1px;
+  &:focus-within {
+    input {
+      border-color: var(--color-link);
+      border-block-end-color: transparent;
+    }
+
+    #book-search-results,
+    .book-search-status {
+      border-color: var(--color-link);
+    }
   }
 
   #book-search-results:has(> li),
   .book-search-status:not(:empty) {
-    border: 0;
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }
@@ -246,13 +251,17 @@ pre code {
 
 .book-menu #book-search-results:has(> li),
 .book-menu .book-search-status:not(:empty) {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
   margin-block-start: 0;
   padding: 0.25rem;
   max-height: 18rem;
   overflow-y: auto;
   scrollbar-color: var(--gray-500) var(--body-background);
   background: var(--body-background);
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--gray-500);
+  border-block-start: 0;
   border-radius: var(--border-radius);
 }
 
