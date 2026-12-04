@@ -153,11 +153,11 @@ Connect Worker (JMX)
 
 ## 8. 참고 (출처)
 
-### 1차 출처
+### 8.1. 1차 출처
 - [Confluent - Kafka Connect Monitoring (JMX)](https://docs.confluent.io/platform/current/connect/monitoring.html)
 - [Apache Kafka 공식 - Connect Monitoring](https://kafka.apache.org/documentation/#connect_monitoring)
 
-### 도구
+### 8.2. 도구
 - [linkedin/Burrow](https://github.com/linkedin/Burrow)
 - [seglo/kafka-lag-exporter](https://github.com/seglo/kafka-lag-exporter)
 - [prometheus/jmx_exporter](https://github.com/prometheus/jmx_exporter)

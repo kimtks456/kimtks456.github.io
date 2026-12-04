@@ -26,7 +26,7 @@ Job
 
 Job을 구성하는 독립적인 처리 단위. 두 가지 모델이 있다.
 
-### Chunk-oriented Step
+### 2.1. Chunk-oriented Step
 
 Reader → Processor → Writer를 묶어 chunk 단위로 처리한다.
 
@@ -38,7 +38,7 @@ Reader.read() × chunkSize → Processor.process() × N → Writer.write(List)
 - 한 chunk가 끝나면 트랜잭션 커밋
 - Writer는 chunk 단위 List를 한 번에 받는다
 
-### Tasklet Step
+### 2.2. Tasklet Step
 
 단일 작업(파일 이동, 테이블 truncate 등)에 사용. `Tasklet.execute()`가 `RepeatStatus.FINISHED`를 반환할 때까지 반복 호출된다.
 

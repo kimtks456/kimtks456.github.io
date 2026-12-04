@@ -494,7 +494,7 @@ Spring Batch recovery scan
 
 ---
 
-## 참고
+## 18. 참고
 
 - [Java WatchService API](https://docs.oracle.com/javase/8/docs/api/java/nio/file/WatchService.html)
 - [Spring Batch Reference](https://docs.spring.io/spring-batch/reference/)

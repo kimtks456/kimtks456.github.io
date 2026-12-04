@@ -83,7 +83,7 @@ Connector (1)                 ← "토픽 X 를 시스템 Y 에 옮겨라" 같�
 
 Connect 의 데이터 처리 파이프라인 안에서 함께 쓰이는 보조 요소. **모두 sink 종류와 무관**하게 동일하게 적용된다.
 
-#### Converter (직렬화/역직렬화)
+#### 1.5.1. Converter (직렬화/역직렬화)
 
 > *"change the format of data from bytes to a Connect internal data format and vice versa."*
 > *"Converters are decoupled from connectors themselves to allow for the reuse of converters between connectors."*
@@ -98,7 +98,7 @@ Connect 의 데이터 처리 파이프라인 안에서 함께 쓰이는 보조 �
 
 → Connector 자체와 **분리되어 있어**, 같은 Avro Converter 를 Source 와 Sink, 그리고 서로 다른 외부 시스템용 Connector 가 동시에 재사용 가능.
 
-#### Transform (SMT - Single Message Transforms)
+#### 1.5.2. Transform (SMT - Single Message Transforms)
 
 > *"Connectors can be configured with transformations to make simple and lightweight modifications to individual messages. A transform accepts one record as an input and outputs a modified record."*
 
@@ -116,7 +116,7 @@ Connect 의 데이터 처리 파이프라인 안에서 함께 쓰이는 보조 �
 | 시간/타입 변환 | `TimestampConverter`, `TimezoneConverter` |
 | Header 조작 | `HeaderFrom`, `InsertHeader`, `DropHeaders` |
 
-#### Dead Letter Queue (DLQ)
+#### 1.5.3. Dead Letter Queue (DLQ)
 
 > Sink Connector 에서 변환·적재 실패 시 *"routed to a special topic and report the error."*
 
@@ -286,7 +286,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 - **외부 시스템 종류
 
 ## 7. 참고 (출처)
 
-### 1차 출처 (Apache / Confluent 공식)
+### 7.1. 1차 출처 (Apache / Confluent 공식)
 - [Apache Kafka 공식 - Kafka Connect 챕터](https://kafka.apache.org/documentation/#connect)
 - [Confluent - Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
 - [Confluent - Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)

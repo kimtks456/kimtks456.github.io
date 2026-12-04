@@ -153,15 +153,15 @@ CI 에서 `kubectl apply` 만 잘 돌려도 배포 자체는 된다. ArgoCD 를 
 
 ## 6. 참고 (출처)
 
-### 1차 출처
+### 6.1. 1차 출처
 - [Argo CD - What Is Argo CD](https://argo-cd.readthedocs.io/en/stable/) - 기본 정의·구조
 - [Argo CD - Architectural Overview](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/)
 - [Argo CD - Declarative Setup](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/) - Application / ApplicationSet 정의
 - [Argo CD - Sync Policies & Self-Heal](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
-### GitOps 원칙
+### 6.2. GitOps 원칙
 - [OpenGitOps - Principles](https://opengitops.dev/)
 - [gitops.tech - What is GitOps?](https://www.gitops.tech/)
 
-### 본 사이트 내 관련 문서
+### 6.3. 본 사이트 내 관련 문서
 - [Kafka/실습/1. 설계v1 - GitOps](../../kafka/practice/design_v1_gitops.md) - GitOps 원칙을 Kafka 도입 시 어떻게 적용할지 (ArgoCD 가 그 실현 도구 중 하나)

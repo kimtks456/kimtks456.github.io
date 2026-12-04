@@ -1,5 +1,5 @@
 ---
-title: "7. Connect를 통한 DB 적재"
+title: "5. Connect를 통한 DB 적재"
 weight: 5
 date: 2026-05-10
 ---
@@ -227,13 +227,13 @@ curl -X DELETE http://localhost:8083/connectors/system-log-sink
 
 ---
 
-## 참고 (출처)
+## 6. 참고 (출처)
 
 - [Confluent JDBC Sink Connector - Config Options](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
 - [Confluent - ReplaceField SMT](https://docs.confluent.io/platform/current/connect/transforms/replacefield.html)
 - [Kafka Connect - REST API](https://docs.confluent.io/platform/current/connect/references/restapi.html)
 
-### 본 사이트 내 관련 문서
+### 6.1. 본 사이트 내 관련 문서
 
 - [Connect 개념](../connect/1_concept.md)
 - [DB Sink 시나리오 Q&A](../connect/3_db_sink_qna.md)

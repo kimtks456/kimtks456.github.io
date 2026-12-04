@@ -1,6 +1,6 @@
 ---
-title: "5. Spring Boot 멀티 모듈 구성"
-weight: 5
+title: "4. Spring Boot 멀티 모듈 구성"
+weight: 4
 date: 2026-05-23
 ---
 
@@ -243,6 +243,6 @@ Spring Boot 애플리케이션에서는 모든 모듈을 Boot 애플리케이션
 
 ---
 
-## 참고
+## 10. 참고
 
 - [Building a Multi-Module Spring Boot Application with Gradle](https://reflectoring.io/spring-boot-gradle-multi-module/)

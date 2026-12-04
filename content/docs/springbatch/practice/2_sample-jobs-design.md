@@ -24,7 +24,7 @@ date: 2026-05-13
 Spring Batch Job은 **비동기 처리**가 기본이다.  
 HTTP 요청처럼 즉시 결과를 반환하지 않으며, 처리 결과는 로그와 `BATCH_*` 메타 테이블에 남는다.
 
-### trigger 기반 (예제 1)
+### 2.1. trigger 기반 (예제 1)
 
 ```
 POST /admin/batch/jobs/notificationResendJob/run
@@ -34,7 +34,7 @@ POST /admin/batch/jobs/notificationResendJob/run
      JobLoggingListener 가 남기는 로그로 확인
 ```
 
-### "fromDate가 미래"인 경우
+### 2.2. "fromDate가 미래"인 경우
 
 Job 흐름에서 `JobExecutionDecider`로 분기한다.
 
@@ -63,7 +63,7 @@ API 응답에 exitCode를 포함시켜 호출자가 구분할 수 있게 한다:
 }
 ```
 
-### schedule 기반 (예제 2, 3)
+### 2.3. schedule 기반 (예제 2, 3)
 
 ```
 @Scheduled → JobLauncher.run() 호출 → 결과는 로그로만 확인
@@ -78,7 +78,7 @@ API 응답에 exitCode를 포함시켜 호출자가 구분할 수 있게 한다:
 
 ## 3. 도메인 설계
 
-### notification_log 테이블
+### 3.1. notification_log 테이블
 
 ```sql
 CREATE TABLE notification_log (
@@ -98,7 +98,7 @@ CREATE TABLE notification_log (
 > `trial`: 배치 실행 단위로 status가 갱신될 때마다 +1 되는 누적 발송 시도 횟수  
 > 둘은 레벨이 다르다. `retry_count`는 단일 Job 실행 안에서 리셋될 수 있고, `trial`은 영구 누적된다.
 
-### if_movie 테이블 (예제 3)
+### 3.2. if_movie 테이블 (예제 3)
 
 ```sql
 CREATE TABLE if_movie (
@@ -117,7 +117,7 @@ CREATE TABLE if_movie (
 
 ## 4. Job 설계
 
-### 4-1. 예제 1 - trigger 기반 알림 재발송
+### 4.1. 예제 1 - trigger 기반 알림 재발송
 
 ```
 notificationResendJob
@@ -175,7 +175,7 @@ return new JobBuilder("notificationResendJob", jobRepository)
 
 ---
 
-### 4-2. 예제 2 - schedule 기반 알림 재발송
+### 4.2. 예제 2 - schedule 기반 알림 재발송
 
 ```
 NotificationResendScheduler
@@ -202,7 +202,7 @@ scheduledNotificationResendJob
 
 ---
 
-### 4-3. 예제 3 - schedule 기반 영화 데이터 적재
+### 4.3. 예제 3 - schedule 기반 영화 데이터 적재
 
 ```
 MovieLoadScheduler
@@ -250,7 +250,7 @@ public class FeignMovieItemReader implements ItemReader<MovieApiDto> {
 
 ## 5. Skip / Retry 전략
 
-### 5-1. 전략 선택 기준
+### 5.1. 전략 선택 기준
 
 | 상황 | 전략 |
 |---|---|
@@ -258,7 +258,7 @@ public class FeignMovieItemReader implements ItemReader<MovieApiDto> {
 | 데이터 오류 (파싱 실패, 유효성 위반) | **Skip** - 재시도해도 동일하게 실패함 |
 | Skip된 항목의 재처리 | Trigger: 다음 실행에 다시 FAILED로 남아있으므로 자연히 재시도됨 |
 
-### 5-2. 예제별 정책
+### 5.2. 예제별 정책
 
 | 예제 | Retry | Skip | 비고 |
 |---|---|---|---|
@@ -266,7 +266,7 @@ public class FeignMovieItemReader implements ItemReader<MovieApiDto> {
 | 2 (schedule) | 1회 | 50건 (관대하게) | 1분 뒤 스케줄이 다시 돌기 때문에 retry 자체가 의미 적음 |
 | 3 (movie load) | 3회 (API 불안정) | 20건 | 변환 오류는 skip, API 오류는 retry |
 
-### 5-3. Skip된 항목이 다시 실행되는 원리
+### 5.3. Skip된 항목이 다시 실행되는 원리
 
 ```
 [실행 1]
@@ -282,7 +282,7 @@ public class FeignMovieItemReader implements ItemReader<MovieApiDto> {
 Spring Batch의 skip은 "이번 청크에서는 건너뛴다"이지, "영원히 무시한다"가 아니다.  
 DB 상태가 FAILED로 유지되면 다음 실행에서 자동으로 재처리 대상이 된다.
 
-### 5-4. 스케줄 기반에서 retry가 의미 있는 경우
+### 5.4. 스케줄 기반에서 retry가 의미 있는 경우
 
 스케줄 기반이라도 **동일 청크 내 retry는 필요하다**.
 
@@ -299,7 +299,7 @@ retry는 "스케줄러의 재시도"가 아니라 "청크 내 일시 오류 흡�
 
 ## 6. 테스트 전략
 
-### 6-1. 배치 테스트에서 롤백이 안 되는 이유
+### 6.1. 배치 테스트에서 롤백이 안 되는 이유
 
 ```
 @Transactional (테스트 레벨)
@@ -311,7 +311,7 @@ retry는 "스케줄러의 재시도"가 아니라 "청크 내 일시 오류 흡�
 Spring Batch는 청크마다 트랜잭션을 커밋한다.  
 테스트 클래스에 `@Transactional`을 붙여도 배치 내부 커밋은 막을 수 없다.
 
-### 6-2. "롤백 없이" 테스트하는 방법들
+### 6.2. "롤백 없이" 테스트하는 방법들
 
 **방법 1: H2 인메모리 DB + @BeforeEach DELETE** ← 표준 (현재 채택)
 
@@ -389,7 +389,7 @@ class MovieLoadJobTest {
 - Spring Context 내 Feign 빈만 Mock으로 대체
 - WireMock보다 가볍지만 HTTP 레벨 검증 불가
 
-### 6-3. 선택 기준 정리
+### 6.3. 선택 기준 정리
 
 | 상황 | 추천 방법 |
 |---|---|
@@ -399,7 +399,7 @@ class MovieLoadJobTest {
 | 순수 Processor 로직 테스트 | 단위 테스트 (DB 불필요) |
 | 동일 DB로 여러 팀이 공유하는 환경 | 테스트 데이터 네이밍 격리 (`user_id LIKE 'TEST_%'`) |
 
-### 6-4. 청크보다 많은 FAILED 데이터로 테스트
+### 6.4. 청크보다 많은 FAILED 데이터로 테스트
 
 chunk size = 100 이면 FAILED 건수를 120~150건으로 설정해야  
 "2개 청크가 나눠서 처리되는 시나리오"를 검증할 수 있다.

@@ -1,5 +1,5 @@
 ---
-title: "8. Kafka UI - 토픽·메시지·모니터링"
+title: "1. Kafka UI - 토픽·메시지·모니터링"
 weight: 1
 date: 2026-05-10
 ---
@@ -11,7 +11,7 @@ date: 2026-05-10
 
 ## 1. 실행
 
-### docker-compose
+### 1.1. docker-compose
 
 ```yaml
 services:
@@ -33,7 +33,7 @@ services:
 
 브라우저에서 `http://localhost:8989` 접속.
 
-### 멀티 클러스터
+### 1.2. 멀티 클러스터
 
 환경변수 인덱스를 올려서 여러 클러스터를 동시에 등록할 수 있다.
 
@@ -85,7 +85,7 @@ KAFKA_CLUSTERS_1_BOOTSTRAPSERVERS: kafka-staging:9092
 
 **Dashboard → Topics → [토픽명] → Messages**
 
-### 조회 옵션
+### 4.1. 조회 옵션
 
 | 옵션 | 설명 |
 |------|------|
@@ -95,7 +95,7 @@ KAFKA_CLUSTERS_1_BOOTSTRAPSERVERS: kafka-staging:9092
 | Filter | 메시지 Key/Value에 포함된 문자열로 필터 (스마트 필터 지원) |
 | Max messages | 한 번에 가져올 메시지 수 제한 |
 
-### 스마트 필터 (Groovy DSL)
+### 4.2. 스마트 필터 (Groovy DSL)
 
 조건식을 작성해 메시지를 필터링할 수 있다.
 
@@ -176,7 +176,7 @@ Lag가 계속 증가하면 컨슈머 처리 속도가 부족하다는 신호다.
 
 ---
 
-## 참고
+## 10. 참고
 
 - [Kafka UI GitHub](https://github.com/provectus/kafka-ui)
 - [Kafka UI Docs](https://docs.kafka-ui.provectus.io/)

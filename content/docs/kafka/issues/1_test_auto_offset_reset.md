@@ -1,5 +1,5 @@
 ---
-title: "Kafka 통합 테스트 - auto-offset-reset 미설정 시 메시지 유실"
+title: "1. Kafka 통합 테스트 - auto-offset-reset 미설정 시 메시지 유실"
 weight: 1
 date: 2026-05-11
 ---

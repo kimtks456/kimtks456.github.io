@@ -1,5 +1,5 @@
 ---
-title: "@IdempotentConsumer - 멱등성 패턴 설계 분석"
+title: "4. @IdempotentConsumer - 멱등성 패턴 설계 분석"
 weight: 4
 date: 2026-05-11
 ---
@@ -86,13 +86,13 @@ try {
 
 ## 3. 코드 리뷰
 
-### 👍 잘된 점
+### 3.1. 👍 잘된 점
 
 - **비침투적 설계**: 비즈니스 로직 개발자는 `@IdempotentConsumer` 하나만 붙이면 되고, Redis 코드를 전혀 볼 필요 없다.
 - **안전한 예외 복구**: `catch` 블록에서 `delete(key)`를 수행해 재시도 가능성을 열어둔다.
 - **TTL 활용**: Key가 무한히 쌓여 Redis 메모리가 터지는 것을 `ttlSeconds`로 방지한다.
 
-### 💡 Zombie Lock 문제와 TTL 전략
+### 3.2. 💡 Zombie Lock 문제와 TTL 전략
 
 **시나리오:**
 1. 컨슈머가 `SET NX` 성공 → 비즈니스 로직 실행 중

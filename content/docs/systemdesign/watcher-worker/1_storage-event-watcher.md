@@ -228,7 +228,7 @@ Watcher는 파일 처리기가 아니라 이벤트 정규화기다.
 
 ---
 
-## 참고
+## 11. 참고
 
 - [AWS S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html)
 - [Amazon S3 EventBridge](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html)

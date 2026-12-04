@@ -210,15 +210,15 @@ date: 2026-05-02
 
 ## 8. 참고 (출처)
 
-### 1차 출처 (공식)
+### 8.1. 1차 출처 (공식)
 - [Confluent - Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
 - [Confluent - JDBC Sink Connector configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
 - [Confluent - Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)
 
-### 소스 (직접 검증 권장)
+### 8.2. 소스 (직접 검증 권장)
 - [confluentinc/kafka-connect-jdbc (GitHub)](https://github.com/confluentinc/kafka-connect-jdbc) - connection 관리·batch 동작의 정확한 코드 확인용
 
-### 본 사이트 내 관련 문서
+### 8.3. 본 사이트 내 관련 문서
 - [1. Connect 개념](./1_concept.md) - Connect 일반 개념·HA·자원
 - [2. 모니터링](./2_monitoring.md) - JMX·Lag·표준 스택
 - [실습/2. 설계v2 - Connect 적용](../practice/design_v2_connect.md) - Connector YAML 위치 (`kafka-platform/connectors/`)

@@ -93,13 +93,13 @@ Schema Registry 가 표준화한 호환성 모드:
 
 ## 6. 참고 (출처)
 
-### 1차 출처 (공식)
+### 6.1. 1차 출처 (공식)
 - [Confluent - Schema Registry Concepts](https://docs.confluent.io/platform/current/schema-registry/index.html)
 - [Confluent - Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 - [Apache Avro Specification](https://avro.apache.org/docs/current/specification/)
 - [Protocol Buffers Language Guide](https://protobuf.dev/programming-guides/proto3/)
 
-### 도구
+### 6.2. 도구
 - [Confluent Schema Registry](https://github.com/confluentinc/schema-registry)
 - [Apicurio Registry](https://www.apicur.io/registry/)
 - [Karapace](https://github.com/aiven/karapace)

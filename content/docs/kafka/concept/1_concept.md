@@ -338,7 +338,7 @@ consumer의 장애, 리밸런싱, 커밋 실패 등으로 **동일 메시지 두
 ---
 
 
-##  참고
+## 4. 참고
 - https://www.youtube.com/watch?v=0Ssx7jJJADI&t=33s
 - https://www.youtube.com/watch?v=geMtm17ofPY
 - https://www.youtube.com/watch?v=xqrIDHbGjOY

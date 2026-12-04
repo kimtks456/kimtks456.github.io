@@ -40,7 +40,7 @@ JobInstance = Job + identifying JobParameters
 
 ## 2. `run.id`와 `executionId`는 다르다
 
-### 2-1. `run.id`
+### 2.1. `run.id`
 
 `run.id`는 Spring Batch가 자동으로 특별 취급하는 ID가 아니다.
 그냥 JobParameters 중 하나다.
@@ -54,7 +54,7 @@ new JobParametersBuilder()
 `run.id`가 identifying parameter로 들어가면 JobInstance 식별값에 포함된다.
 따라서 `run.id`가 바뀌면 같은 Job이라도 새 JobInstance가 된다.
 
-### 2-1-1. run.id 생성 방식 혼용 금지
+### 2.2. run.id 생성 방식 혼용 금지
 
 `run.id`를 생성하는 방식은 두 가지다.
 
@@ -94,7 +94,7 @@ public JobParameters getNext(JobParameters parameters) {
 
 ---
 
-### 2-2. `executionId`
+### 2.3. `executionId`
 
 `executionId`는 `BATCH_JOB_EXECUTION`에 저장되는 JobExecution의 ID다.
 실행 시도 1번마다 새로 생긴다.
@@ -266,7 +266,7 @@ skip된 item은 업무 상태가 여전히 `FAILED`라서 다음 새 JobInstance
 
 현재 `spring-batch-practice`는 실행 API와 스케줄러에서 `run.id`를 매번 새로 넣는다.
 
-### 5-1. Admin API 실행
+### 5.1. Admin API 실행
 
 `POST /admin/batch/jobs/{jobName}/run`
 
@@ -287,7 +287,7 @@ public Long run(String jobName, Map<String, String> params) throws Exception {
 `run.id`를 요청에서 넘기지 않으면 현재 시간으로 자동 추가한다.
 따라서 일반적인 `/run` 호출은 매번 새 JobInstance다.
 
-### 5-2. 스케줄러 실행
+### 5.2. 스케줄러 실행
 
 스케줄러도 같은 방식이다.
 
@@ -348,7 +348,7 @@ public Long restart(Long executionId) throws Exception {
 
 ---
 
-## 참고
+## 8. 참고
 
 - [Spring Batch Reference - Domain Language of Batch](https://docs.spring.io/spring-batch/reference/domain.html)
 - [Spring Batch API - JobOperator](https://docs.spring.io/spring-batch/reference/api/org/springframework/batch/core/launch/JobOperator.html)

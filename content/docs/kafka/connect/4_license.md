@@ -34,7 +34,7 @@ Kafka Connect 스택은 컴포넌트마다 라이선스가 다르다.
 
 Confluent는 2018년부터 자사 고급 기능에 Apache 2.0 대신 **Confluent Community License** 를 적용하고 있다.
 
-### 원문 핵심
+### 2.1. 원문 핵심
 
 > **"Excluded Purpose"** means making the Software available to third parties  
 > as a **hosted or managed service**, where the service provides users with  
@@ -44,7 +44,7 @@ Confluent는 2018년부터 자사 고급 기능에 Apache 2.0 대신 **Confluent
 
 한 줄 요약: **"Confluent 소프트웨어를 제3자에게 호스팅/관리형 서비스로 제공하는 것"** 이 금지된 목적(Excluded Purpose).
 
-### 허용 vs 금지
+### 2.2. 허용 vs 금지
 
 | 케이스 | 판단 | 이유 |
 |--------|------|------|
@@ -99,7 +99,7 @@ Confluent의 판단 기준은 **"고객이 Confluent 소프트웨어의 실질�
 | **[Debezium JDBC Sink](https://debezium.io/documentation/reference/stable/connectors/jdbc.html)** | **Apache 2.0** | ✅ 매우 활발 (v3.1, 2025) | ✓ | 자체 방식 | CDC 이벤트 중심 설계. Debezium 이벤트 형식 강제 |
 | **Apache Camel Kafka Connector** | **Apache 2.0** | ✅ | △ | △ | 설정 복잡, 기능 제한적 |
 
-### Aiven vs Debezium 선택 기준
+### 4.1. Aiven vs Debezium 선택 기준
 
 | | Aiven JDBC | Debezium JDBC Sink |
 |--|------------|-------------------|
@@ -126,7 +126,7 @@ JDBC Driver:     PostgreSQL JDBC (BSD-2-Clause)                  ✓
 Aiven JDBC Connector는 Confluent JDBC와 설정 키가 유사해 `system-log-sink.json` 변경이 최소화된다.  
 완전 동일하지는 않으므로 [Aiven 설정 레퍼런스](https://github.com/Aiven-Open/jdbc-connector-for-apache-kafka/blob/master/docs/sink-connector.md)를 참조한다.
 
-### 현재 프로젝트 커넥터 설정
+### 5.1. 현재 프로젝트 커넥터 설정
 
 ```json
 {
@@ -140,7 +140,7 @@ Aiven JDBC Connector는 Confluent JDBC와 설정 키가 유사해 `system-log-si
 
 현재 프로젝트는 Aiven JDBC Connector를 Apache 2.0 대안으로 채택했으나, 운영 관점에서 아래 리스크를 인지해야 한다.
 
-### 리스크 목록
+### 6.1. 리스크 목록
 
 | 리스크 | 수준 | 설명 |
 |--------|------|------|
@@ -150,7 +150,7 @@ Aiven JDBC Connector는 Confluent JDBC와 설정 키가 유사해 `system-log-si
 | **공식 Docker 이미지 없음** | 중 | Connect Worker에 얹는 커스텀 이미지를 직접 빌드해야 함. `buildx` 버전 등 빌드 환경 의존성이 생기고, 이미지 빌드 파이프라인을 직접 관리해야 함 |
 | **커뮤니티 규모** | 하 | Confluent JDBC 대비 이슈 레포트·스택오버플로우 자료가 적음. 트러블슈팅 난이도 상승 가능 |
 
-### 트리거 조건 - 대안 전환 검토 시점
+### 6.2. 트리거 조건 - 대안 전환 검토 시점
 
 아래 중 하나라도 발생하면 Kafka Connect 방식 자체를 재검토한다:
 
@@ -158,14 +158,14 @@ Aiven JDBC Connector는 Confluent JDBC와 설정 키가 유사해 `system-log-si
 - 필요 버전 릴리즈 아티팩트가 2주 이상 누락
 - 사용 중인 Kafka 버전과 커넥터 호환성 문제 발생
 
-### 대안 방향 - log-service 전환
+### 6.3. 대안 방향 - log-service 전환
 
 Connect 의존성을 완전히 제거하는 방향으로 **`log-service` 마이크로서비스**를 별도 운영하는 방안이 있다.  
 자세한 내용은 [2. 설계v2 - Connect 적용 - log-service 전환 검토](../practice/design_v2_connect.md#10-log-service-전환-검토-향후-방향성) 참조.
 
 ---
 
-## 참고 (출처)
+## 7. 참고 (출처)
 
 - [Confluent Community License 원문](https://www.confluent.io/confluent-community-license/) - "Excluded Purpose" 정의 포함
 - [Confluent Community License FAQ](https://www.confluent.io/confluent-community-license-faq/)
@@ -173,7 +173,7 @@ Connect 의존성을 완전히 제거하는 방향으로 **`log-service` 마이�
 - [Debezium JDBC Sink Connector](https://debezium.io/documentation/reference/stable/connectors/jdbc.html)
 - [Debezium 3.1 릴리즈 노트](https://debezium.io/blog/2025/04/02/debezium-3-1-final-released/)
 
-### 본 사이트 내 관련 문서
+### 7.1. 본 사이트 내 관련 문서
 
 - [7. Connect를 통한 DB 적재](./5_db_sink.md)
 - [3. DB Sink 시나리오 Q&A](./3_db_sink_qna.md)

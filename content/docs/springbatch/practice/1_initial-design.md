@@ -87,31 +87,31 @@ batch-common/
 
 ## 3. 주요 설계 결정 사항
 
-### 3-1. Spring Batch 메타 테이블 관리 방식
+### 3.1. Spring Batch 메타 테이블 관리 방식
 
 `spring.batch.jdbc.initialize-schema: never` 로 Spring Boot의 자동 DDL 생성을 비활성화.
 `src/main/resources/schema/batch-schema-postgresql.sql` 에 Spring Batch 5.2.x PostgreSQL DDL을 보관,
 Docker Compose 기동 시 초기 스크립트(`01_batch_schema.sql`)로 실행.
 
-### 3-2. Job 자동 실행 비활성화
+### 3.2. Job 자동 실행 비활성화
 
 `spring.batch.job.enabled: false` → 애플리케이션 기동 시 Job 자동 실행 없음.
 Admin REST API(`POST /admin/batch/jobs/{jobName}/run`) 또는 스케줄러를 통한 명시적 트리거만 허용.
 
-### 3-3. Spring Boot 3.5의 JobOperator 자동 구성
+### 3.3. Spring Boot 3.5의 JobOperator 자동 구성
 
 Spring Boot **3.5부터 `JobOperator`를 `BatchAutoConfiguration` 내에서 자동 구성**한다.
 이전에는 직접 `SimpleJobOperator`를 `@Bean`으로 등록해야 했으나, 3.5 이후 불필요.
 → `BatchCoreConfig.java`(직접 정의했던 `JobOperator` 빈) 삭제. Spring Boot 자동 구성에 위임.
 
-### 3-4. @Entity 이름과 JPQL 예약어
+### 3.4. @Entity 이름과 JPQL 예약어
 
 JPA 엔티티 클래스명이 `Order`일 때 JPQL에서 `FROM Order o`를 사용하면
 `ORDER`가 예약어로 인식될 수 있다.
 → `@Entity(name = "BatchOrder")`로 JPQL 내 엔티티명을 변경하여 충돌 회피.
 테이블명은 `@Table(name = "orders")`로 그대로 유지.
 
-### 3-5. JpaCursorItemReader vs JpaPagingItemReader
+### 3.5. JpaCursorItemReader vs JpaPagingItemReader
 
 | | `JpaCursorItemReader` | `JpaPagingItemReader` |
 |---|---|---|
@@ -122,7 +122,7 @@ JPA 엔티티 클래스명이 `Order`일 때 JPQL에서 `FROM Order o`를 사용
 
 → 처리 후 상태가 바뀌는 쿼리에는 `JpaCursorItemReader` 사용.
 
-### 3-6. @SpringBatchTest 미사용 이유
+### 3.6. @SpringBatchTest 미사용 이유
 
 `@SpringBatchTest`는 내부적으로 `JobScopeTestExecutionListener`를 등록한다.
 이 리스너는 **`JobExecution`을 반환하는 모든 메서드**를 job execution 공급자로 간주하고
@@ -143,7 +143,7 @@ void setUp() {
 }
 ```
 
-### 3-7. MyBatis 표준화 결정
+### 3.7. MyBatis 표준화 결정
 
 | 영역 | 기술 | 비고 |
 |---|---|---|
@@ -157,7 +157,7 @@ void setUp() {
 
 ## 4. 기능 영역별 구현 목록
 
-### 4-1. Job 실행/관리
+### 4.1. Job 실행/관리
 
 | # | 구현 항목 | 상태 |
 |---|---|---|
@@ -167,7 +167,7 @@ void setUp() {
 | 4 | Job 목록 조회 `GET /admin/batch/jobs` | ✅ 완료 |
 | 5 | 실행 이력 조회 `GET /admin/batch/executions` | ✅ 완료 |
 
-### 4-2. 공통 에러 처리
+### 4.2. 공통 에러 처리
 
 | # | 구현 항목 | 상태 |
 |---|---|---|
@@ -177,7 +177,7 @@ void setUp() {
 | 4 | `StepLoggingListener` | ⬜ 미구현 |
 | 5 | `JobAlertListener` (실패 알림) | ⬜ 미구현 |
 
-### 4-3. 공통 ItemReader / Writer
+### 4.3. 공통 ItemReader / Writer
 
 | # | 구현 항목 | 상태 |
 |---|---|---|
@@ -189,7 +189,7 @@ void setUp() {
 | 6 | `FlatFileWriterFactory` | ⬜ 미구현 |
 | 7 | `RestApiItemReader` | ⬜ 미구현 |
 
-### 4-4. 병렬 처리
+### 4.4. 병렬 처리
 
 | # | 구현 항목 | 상태 |
 |---|---|---|
@@ -197,7 +197,7 @@ void setUp() {
 | 2 | `PartitionStepHelper` (빌더 래퍼) | ✅ 완료 |
 | 3 | `TaskExecutor` 공통 빈 | ⬜ 미구현 |
 
-### 4-5. 샘플 Job
+### 4.5. 샘플 Job
 
 | # | 구현 항목 | 설명 |
 |---|---|---|

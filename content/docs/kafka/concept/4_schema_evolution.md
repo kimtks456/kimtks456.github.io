@@ -300,7 +300,7 @@ Topic에는 과거 schema로 작성된 이벤트가 남아 있다.
 
 ---
 
-## 참고
+## 12. 참고
 
 - [도서] Designing Data-Intensive Applications - Martin Kleppmann
 - [Apache Avro Documentation](https://avro.apache.org/docs/)

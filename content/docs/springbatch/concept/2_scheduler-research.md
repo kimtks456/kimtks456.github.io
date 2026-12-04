@@ -22,7 +22,7 @@ date: 2026-05-14
 
 ## 2. 선택지별 분석
 
-### 2-1. `@Scheduled` + ShedLock
+### 2.1. `@Scheduled` + ShedLock
 
 ```
 Spring Batch App
@@ -49,7 +49,7 @@ Spring Batch App
 
 ---
 
-### 2-2. Quartz Scheduler (Clustered mode)
+### 2.2. Quartz Scheduler (Clustered mode)
 
 ```
 Spring Batch App (N개 인스턴스)
@@ -80,7 +80,7 @@ Spring Batch App (N개 인스턴스)
 
 ---
 
-### 2-3. Jenkins
+### 2.3. Jenkins
 
 ```
 Jenkins (외부 서버)
@@ -109,7 +109,7 @@ Jenkins (외부 서버)
 
 ---
 
-### 2-4. Spring Cloud Data Flow (SCDF)
+### 2.4. Spring Cloud Data Flow (SCDF)
 
 ```
 SCDF Server (K8s or Cloud Foundry)
@@ -173,7 +173,7 @@ Jenkins는 "여러 팀이 Job 실행 이력을 UI로 봐야 할 때" 추가하�
 
 ## 5. Quartz Clustered 적용 시 고려 사항
 
-### 5-1. 필요한 테이블 (PostgreSQL)
+### 5.1. 필요한 테이블 (PostgreSQL)
 
 Quartz가 관리하는 11개의 `QRTZ_*` 테이블 DDL을 별도로 관리해야 한다.
 공식 배포 파일: `quartz-x.x.x/docs/dbTables/tables_postgres.sql`
@@ -187,13 +187,13 @@ QRTZ_FIRED_TRIGGERS  -- 실행 중/완료 이력
 QRTZ_LOCKS           -- 분산 락
 ```
 
-### 5-2. Spring Batch와의 DataSource 분리
+### 5.2. Spring Batch와의 DataSource 분리
 
 Spring Batch 메타 테이블(`BATCH_*`)과 Quartz 테이블(`QRTZ_*`)이 같은 DB를 사용한다면,
 Quartz의 `JobStoreTX`가 Batch 트랜잭션을 간섭하지 않도록 DataSource를 분리하거나
 `@QuartzDataSource` 한정자를 사용하여 별도 DataSource로 지정하는 것을 권장한다.
 
-### 5-3. `@DisallowConcurrentExecution`
+### 5.3. `@DisallowConcurrentExecution`
 
 `QuartzJobBean`을 상속한 Job 클래스에 이 어노테이션을 붙이면
 이전 실행이 완료되지 않은 경우 다음 트리거 실행을 건너뛰어 중복 실행을 애플리케이션 레벨에서 한 번 더 방지한다.
@@ -211,7 +211,7 @@ public class SampleQuartzJob extends QuartzJobBean {
 
 ---
 
-## 참고
+## 6. 참고
 
 - [Quartz Scheduler Documentation](http://www.quartz-scheduler.org/documentation/)
 - [ShedLock GitHub](https://github.com/lukas-krecan/ShedLock)

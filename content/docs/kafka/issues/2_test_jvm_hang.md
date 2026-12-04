@@ -1,5 +1,5 @@
 ---
-title: "Kafka 통합 테스트 - 컨테이너 종료 후 JVM hang"
+title: "2. Kafka 통합 테스트 - 컨테이너 종료 후 JVM hang"
 weight: 2
 date: 2026-05-11
 ---
@@ -51,7 +51,7 @@ Spring의 테스트 컨텍스트 캐싱은 성능 최적화를 위해 Applicatio
 class SystemLogFlowTest { ... }
 ```
 
-### `@DirtiesContext` 란?
+### 3.1. `@DirtiesContext` 란?
 
 Spring 테스트 컨텍스트가 **"오염(dirty)"됐다고 표시**해서, 다음 테스트 실행 전(또는 현재 클래스 종료 후)에 컨텍스트를 강제로 닫고 재생성하도록 지시하는 어노테이션이다.
 
@@ -75,7 +75,7 @@ Spring 테스트 컨텍스트가 **"오염(dirty)"됐다고 표시**해서, 다�
        → JVM 정상 종료
 ```
 
-### 성능 영향
+### 3.2. 성능 영향
 
 `@ServiceConnection` 으로 컨테이너 포트가 동적으로 결정되기 때문에 **각 테스트 클래스는 어차피 별도 컨텍스트를 생성한다.** `@DirtiesContext` 를 추가해도 컨텍스트 재사용 이점이 없으므로 성능 손실이 없다.
 

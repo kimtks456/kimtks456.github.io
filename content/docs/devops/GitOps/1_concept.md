@@ -83,7 +83,7 @@ OpenGitOps 4 원칙:
                                                    (지속 reconcile)
 ```
 
-#### 용어: manifest
+#### 2.5.1. 용어: manifest
 
 > 영어 단어 *manifest* = *"명백히 드러낸 것 / 명세서"*. 화물선의 manifest 가 *"이 배에 실린 짐 목록"* 인 것처럼, K8s manifest 는 *"이 클러스터에 두고 싶은 리소스 목록"*.
 
@@ -120,7 +120,7 @@ spec:
 
 → "**manifest repo**" = 이 YAML 파일들을 잔뜩 모아둔 git 리포. 위 다이어그램의 `manifest repo (git)` 가 이것. ArgoCD/Flux 가 이 repo 를 watch 하면서 *"여기 적힌 대로 클러스터를 만들어"* 를 지속 reconcile.
 
-#### GitOps 4세대의 특징
+#### 2.5.2. GitOps 4세대의 특징
 
 - 클러스터 *안* 에 사는 에이전트가 git 을 *pull* 해 자기 상태를 맞춤
 - 외부에서 push 안 함 → 자격증명 클러스터 안에만 존재
@@ -182,7 +182,7 @@ spec:
 - [Flux docs](https://fluxcd.io/)
 - [Weaveworks - GitOps: What you need to know](https://www.weave.works/technologies/gitops/) - GitOps 용어를 처음 제시한 회사 *(추론 - 직접 검증 권장)*
 
-### 본 사이트 내 관련 문서
+### 7.1. 본 사이트 내 관련 문서
 
 - [DevOps/ArgoCD/1. ArgoCD 개념](../ArgoCD/1_concept.md) - Pull 모델의 구체 구현체
 - [Kafka/실습/1. 설계v1 - GitOps](../../kafka/practice/design_v1_gitops.md) - GitOps 를 Kafka 자원 관리에 적용

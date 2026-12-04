@@ -53,7 +53,7 @@ log-service/
 
 ## 3. 핵심 클래스
 
-### SystemLogConsumer
+### 3.1. SystemLogConsumer
 
 ```java
 @Component
@@ -70,7 +70,7 @@ public class SystemLogConsumer {
 - `@IdempotentConsumer` - kafka-common-lib의 Redis 기반 멱등성 AOP 그대로 재사용
 - `@KafkaListener` - Kafka Connect 없이 Spring Kafka로 직접 소비
 
-### SystemLog (JPA 엔티티)
+### 3.2. SystemLog (JPA 엔티티)
 
 ```java
 @Entity
@@ -141,7 +141,7 @@ PostgreSQL :: system_log 테이블
 
 ## 6. 테스트 전략
 
-### SystemLogFlowTest (통합 테스트)
+### 6.1. SystemLogFlowTest (통합 테스트)
 
 | 테스트 | 검증 내용 |
 |--------|-----------|

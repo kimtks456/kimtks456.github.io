@@ -23,7 +23,7 @@ date: 2026-05-09
 
 ## 2. Kafka 설정 - Hard vs Soft 구분
 
-### Hard 설정 (변경 불가 - 공통팀만 통제)
+### 2.1. Hard 설정 (변경 불가 - 공통팀만 통제)
 
 > 안정성·데이터 정합성에 직결. `kafka-common-lib` 내 Config 클래스에서 강제 적용 - 도메인 서비스에서 오버라이드해도 lib 설정이 우선.
 
@@ -35,7 +35,7 @@ date: 2026-05-09
 | `min.insync.replicas` | `2` | 브로커 1대 장애 시에도 쓰기 보장 (브로커 3대 전제) |
 | `replication.factor` | `3` | 브로커 3대 기준 기본값 |
 
-### Soft 설정 (서비스별 조정 가능)
+### 2.2. Soft 설정 (서비스별 조정 가능)
 
 > `kafka-common-lib` 에 기본값 제공, 도메인 서비스가 `application.yml` 에서 오버라이드 가능.
 
@@ -78,7 +78,7 @@ kafka-platform/
     └── .env.qa                          # QA 환경변수 (커밋, 시크릿 제외)
 ```
 
-### 토픽 선언 예시 (`order.created.v1.yaml`)
+### 3.1. 토픽 선언 예시 (`order.created.v1.yaml`)
 
 ```yaml
 name: prd.order.created.v1
@@ -90,7 +90,7 @@ configs:
   cleanup.policy: delete
 ```
 
-### `test/docker-compose.yml` - 로컬 개발 환경
+### 3.2. `test/docker-compose.yml` - 로컬 개발 환경
 
 환경별로 다른 값(`KAFKA_HOST` 등)은 `.env.dev` / `.env.qa` 파일로 분리, `--env-file` 로 주입한다.
 
@@ -117,7 +117,7 @@ Kafka healthy → init-kafka → create-topics.sh → topics/*.yaml 루프 → k
 
 `--if-not-exists` 로 재시작 시 충돌 없음. 단 **config 변경(retention 등)은 자동 반영 안 됨** - `kafka-configs.sh --alter` 또는 `down -v` 후 재기동 필요.
 
-### JDBC Sink Connector 설정 (`system-log-sink.json`)
+### 3.3. JDBC Sink Connector 설정 (`system-log-sink.json`)
 
 **1초 OR 10개** 단위로 묶어 단일 bulk INSERT 로 flush 한다.
 
@@ -202,7 +202,7 @@ kafka-common-lib/
 > JSON schema 는 코드 자체가 스키마. Schema Registry 없이 Jackson 직렬화.
 > JVM 환경 전제 (non-JVM 서비스가 있다면 [5. Message Format 설계](../concept/5_message_format.md) 에서 재검토 필요).
 
-### 비즈니스 이벤트 예시 (`OrderCreatedEvent.java`)
+### 5.1. 비즈니스 이벤트 예시 (`OrderCreatedEvent.java`)
 
 ```java
 public record OrderCreatedEvent(
@@ -215,7 +215,7 @@ public record OrderCreatedEvent(
 ) {}
 ```
 
-### 로그 이벤트 (`SystemLogEvent.java`)
+### 5.2. 로그 이벤트 (`SystemLogEvent.java`)
 
 ```java
 public record SystemLogEvent(
@@ -228,7 +228,7 @@ public record SystemLogEvent(
 ) {}
 ```
 
-### 호환성 규칙
+### 5.3. 호환성 규칙
 
 | 변경 종류 | 처리 |
 |---|---|
@@ -240,7 +240,7 @@ public record SystemLogEvent(
 
 ## 6. `/idempotency` - annotation 기반 Redis 멱등성
 
-### annotation 정의 (`IdempotentConsumer.java`)
+### 6.1. annotation 정의 (`IdempotentConsumer.java`)
 
 ```java
 @Target(ElementType.METHOD)
@@ -256,7 +256,7 @@ public enum IdempotencyKey {
 }
 ```
 
-### AOP 처리 흐름
+### 6.2. AOP 처리 흐름
 
 ```text
 @KafkaListener 메서드 호출
@@ -275,7 +275,7 @@ IdempotencyAspect.around()
         └── 비즈니스 예외 발생 시 → Redis key 삭제 후 DLT 발행
 ```
 
-### 사용 예시 (도메인 서비스)
+### 6.3. 사용 예시 (도메인 서비스)
 
 ```java
 @KafkaListener(topics = "prd.order.created.v1", groupId = "payment-service")
@@ -290,7 +290,7 @@ public void handle(OrderCreatedEvent event) {
 
 ## 7. `/error` - DLT 설계
 
-### 케이스별 처리
+### 7.1. 케이스별 처리
 
 | 케이스 | 처리 |
 |---|---|
@@ -298,13 +298,13 @@ public void handle(OrderCreatedEvent event) {
 | 비즈니스 예외 | DLT 발행 후 offset commit (무한 재시도 방지) |
 | 멱등성 중복 감지 | skip - DLT 발행 없음 |
 
-### DLT 토픽 네이밍
+### 7.2. DLT 토픽 네이밍
 
 ```text
 prd.order.created.v1  →  (처리 실패)  →  prd.order.created.v1.DLT
 ```
 
-### DLT 메시지 헤더
+### 7.3. DLT 메시지 헤더
 
 | 헤더 | 내용 |
 |---|---|
@@ -358,7 +358,7 @@ kafka:
 > **배경**: Aiven JDBC Connector가 Confluent Hub 미등록, 릴리즈 아티팩트 지연, 단일 기업 의존 등의 운영 리스크를 안고 있다.  
 > Kafka Connect 자체를 걷어내고 전용 `log-service`를 두는 방향으로의 전환을 검토한다.
 
-### 현재 구조 (Connect 방식)
+### 10.1. 현재 구조 (Connect 방식)
 
 ```
 도메인 서비스
@@ -374,7 +374,7 @@ Kafka Connect (JDBC Sink)
 PostgreSQL (system_log 테이블)
 ```
 
-### 전환 후 구조 (log-service 방식)
+### 10.2. 전환 후 구조 (log-service 방식)
 
 ```
 도메인 서비스
@@ -391,7 +391,7 @@ log-service (Spring Boot)
 PostgreSQL (system_log 테이블)
 ```
 
-### 비교
+### 10.3. 비교
 
 | 항목 | Connect 방식 | log-service 방식 |
 |------|-------------|-----------------|
@@ -404,7 +404,7 @@ PostgreSQL (system_log 테이블)
 | kafka-common-lib 활용 | 불가 | **가능** - 공통 패턴 그대로 사용 |
 | 추가 인프라 | Kafka Connect Worker 컨테이너 | log-service 컨테이너 (기존 패턴과 동일) |
 
-### 전환 시 작업 범위
+### 10.4. 전환 시 작업 범위
 
 - [ ] `log-service` Spring Boot 모듈 신규 생성
 - [ ] `kafka-common-lib` 의존성 추가 → `@KafkaListener` + `@IdempotentConsumer` 적용
@@ -412,7 +412,7 @@ PostgreSQL (system_log 테이블)
 - [ ] `connectors/` 디렉토리 및 Connect 설정 파일 제거
 - [ ] `system_log.ddl.sql` → log-service 초기화 스크립트로 이관
 
-### 전환 판단 기준
+### 10.5. 전환 판단 기준
 
 Connect 방식을 유지하는 경우:
 - 로그 외 다수의 토픽을 여러 DB/스토리지로 적재해야 할 때 (Connect의 멀티 커넥터 이점)
@@ -425,7 +425,7 @@ log-service로 전환하는 경우:
 
 ---
 
-## 참고 (출처)
+## 11. 참고 (출처)
 
 - [apache/kafka - Docker Hub](https://hub.docker.com/r/apache/kafka)
 - [provectuslabs/kafka-ui - GitHub](https://github.com/provectuslabs/kafka-ui)
@@ -434,7 +434,7 @@ log-service로 전환하는 경우:
 - [Spring AOP - Reference Documentation](https://docs.spring.io/spring-framework/reference/core/aop.html)
 - [Confluent JDBC Sink Connector](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
 
-### 본 사이트 내 관련 문서
+### 11.1. 본 사이트 내 관련 문서
 
 - [3. Topic 설계](../concept/3_topic_design.md)
 - [5. Message Format 설계](../concept/5_message_format.md)

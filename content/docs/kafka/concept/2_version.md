@@ -147,23 +147,23 @@ date: 2026-04-29
 
 ## 6. 참고 (출처 모음)
 
-### 1차 출처 (Apache 공식)
+### 6.1. 1차 출처 (Apache 공식)
 - [Apache Kafka 4.0.0 Release Announcement (2025-03-18)](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)
 - [Apache Kafka 3.9.0 Release Announcement (2024-11-06)](https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/)
 - [Apache Kafka - Upgrading docs (3.9)](https://kafka.apache.org/39/getting-started/upgrade/)
 - [Apache Kafka downloads](https://kafka.apache.org/downloads)
 - [Apache Kafka X(Twitter) - 3.9 announcement](https://x.com/apachekafka/status/1854677903176614030)
 
-### KIP 1차 문서
+### 6.2. KIP 1차 문서
 - [KIP-833: Mark KRaft as Production Ready](https://cwiki.apache.org/confluence/display/KAFKA/KIP-833:+Mark+KRaft+as+Production+Ready)
 - (이외 KIP-848, KIP-932, KIP-896, KIP-724, KIP-970, KIP-890, KIP-966, KIP-996, KIP-653 - 본문 표 참조. 각 KIP 페이지 직접 검증은 미완 - 추후 cwiki.apache.org 에서 KIP 번호로 조회)
 
-### 2차 자료 (해설/요약)
+### 6.3. 2차 자료 (해설/요약)
 - [Confluent - Apache Kafka 3.3 New Features](https://www.confluent.io/blog/apache-kafka-3-3-0-new-features-and-updates/)
 - [Confluent - Introducing Apache Kafka 3.9](https://www.confluent.io/blog/introducing-apache-kafka-3-9/)
 - [InfoQ - Apache Kafka 3.3 Replaces ZooKeeper with KRaft](https://www.infoq.com/news/2022/10/apache-kafka-kraft/)
 - [heise online - Kafka 3.9 says goodbye to ZooKeeper](https://www.heise.de/en/news/Event-streaming-Kafka-3-9-says-goodbye-to-ZooKeeper-10011502.html)
 
-### 도구 호환성 참고
+### 6.4. 도구 호환성 참고
 - [Strimzi - kafka-versions.yaml](https://github.com/strimzi/strimzi-kafka-operator/blob/main/kafka-versions.yaml)
 - [AWS MSK - Supported Apache Kafka versions](https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html)

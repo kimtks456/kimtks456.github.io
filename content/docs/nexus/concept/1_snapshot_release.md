@@ -62,7 +62,7 @@ Nexus 설치 시 기본 생성되는 3개 레포 (별도 생성 불필요):
 
 평소 개발은 직접 참조, Nexus 검증이 필요할 때만 한 줄 교체.
 
-### Nexus에서 당겨오기 (order-service 예시)
+### 4.1. Nexus에서 당겨오기 (order-service 예시)
 
 ```kotlin
 // order-service/build.gradle.kts
@@ -134,7 +134,7 @@ publishing {
 
 ---
 
-## 참고
+## 6. 참고
 
 - [Sonatype Nexus Repository - Docker Hub](https://hub.docker.com/r/sonatype/nexus3)
 - [Gradle 공식 - Publishing to Maven repositories](https://docs.gradle.org/current/userguide/publishing_maven.html)

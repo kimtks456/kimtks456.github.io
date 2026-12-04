@@ -1,6 +1,6 @@
 ---
 title: "2. Groovy DSL vs Kotlin DSL (.kts)"
-weight: 1
+weight: 2
 date: 2026-05-10
 ---
 
@@ -26,7 +26,7 @@ date: 2026-05-10
 
 ## 2. 문법 비교
 
-### 플러그인 선언
+### 2.1. 플러그인 선언
 
 ```groovy
 // Groovy
@@ -44,7 +44,7 @@ plugins {
 }
 ```
 
-### 의존성 선언
+### 2.2. 의존성 선언
 
 ```groovy
 // Groovy
@@ -62,7 +62,7 @@ dependencies {
 }
 ```
 
-### 태스크 정의
+### 2.3. 태스크 정의
 
 ```groovy
 // Groovy
@@ -82,7 +82,7 @@ tasks.withType<Test> {
 
 ## 3. Kotlin DSL의 실질적 이득
 
-### IDE 자동완성
+### 3.1. IDE 자동완성
 
 ```kotlin
 dependencies {
@@ -91,7 +91,7 @@ dependencies {
 
 Groovy에서는 문자열이라 IDE가 추론 불가. Kotlin DSL + Version Catalog 조합이 특히 강력하다.
 
-### 컴파일 타임 오류 검출
+### 3.2. 컴파일 타임 오류 검출
 
 ```kotlin
 // 오타 → 빌드 전에 IDE가 빨간 줄로 표시
@@ -103,12 +103,12 @@ implementaion("org.springframework.boot:spring-boot-starter-web")
 
 ## 4. Kotlin DSL의 단점
 
-### 첫 빌드 시 스크립트 컴파일
+### 4.1. 첫 빌드 시 스크립트 컴파일
 
 `.kts` 파일은 Kotlin으로 컴파일된 후 실행된다. 최초 빌드 또는 스크립트 변경 후 첫 빌드는 Groovy보다 수 초 느릴 수 있다.  
 이후에는 컴파일 결과가 캐시되므로 반복 빌드 속도 차이는 없다.
 
-### `plugins {}` 블록의 제약
+### 4.2. `plugins {}` 블록의 제약
 
 `plugins {}` 블록 안에서는 변수나 함수를 사용할 수 없다. Gradle이 의존성 해석 전에 플러그인을 먼저 로드해야 하기 때문이다.
 
@@ -137,7 +137,7 @@ Groovy 기반 레거시 프로젝트는 기능 개발 중에 마이그레이션�
 
 ---
 
-## 참고
+## 6. 참고
 
 - [Gradle 공식 - Kotlin DSL Primer](https://docs.gradle.org/current/userguide/kotlin_dsl.html)
 - [Gradle 공식 - Migrating build logic from Groovy to Kotlin](https://docs.gradle.org/current/userguide/migrating_from_groovy_to_kotlin_dsl.html)
