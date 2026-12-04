@@ -48,9 +48,8 @@
 }
 </style>
 
-{{ $section := default "docs" .Page.Section }}
 <div class="rp-list">
-{{ range first 5 (where .Site.RegularPages.ByLastmod.Reverse "Section" $section) }}
+{{ range first 5 .Site.RegularPages.ByLastmod.Reverse }}
   {{ $p := .Parent }}
   {{ $pp := .Parent.Parent }}
   {{ $breadcrumb := "" }}
