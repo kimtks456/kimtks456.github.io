@@ -7,6 +7,7 @@
   const threshold = 12;
   let reference = Math.max(0, window.scrollY);
   let frame = 0;
+  let previousWidth = window.innerWidth;
 
   const showHeader = () => {
     header.classList.remove("book-header-offscreen");
@@ -30,7 +31,15 @@
   window.addEventListener("scroll", () => {
     if (!frame) frame = window.requestAnimationFrame(update);
   }, { passive: true });
-  window.addEventListener("resize", showHeader);
+  window.addEventListener("resize", () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
+    reference = Math.max(0, window.scrollY);
+    if (window.innerWidth !== previousWidth) {
+      previousWidth = window.innerWidth;
+      showHeader();
+    }
+  });
   menu.addEventListener("change", showHeader);
   toc.addEventListener("change", showHeader);
 })();
