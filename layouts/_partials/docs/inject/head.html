@@ -1,0 +1,5 @@
+{{ if default true .Site.Params.BookSearch }}
+  {{ $name := printf "%s.search-data.json" .Language.Name }}
+  {{ $data := resources.Get "search-data.json" | resources.ExecuteAsTemplate $name . | resources.Minify | resources.Fingerprint }}
+  <meta name="book-search-data" content="{{ $data.RelPermalink }}">
+{{ end }}

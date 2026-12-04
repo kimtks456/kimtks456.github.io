@@ -9,11 +9,28 @@
   results.setAttribute("role", "listbox");
   results.setAttribute("aria-label", input.getAttribute("aria-label"));
 
+  const status = document.createElement("p");
+  status.className = "book-search-status";
+  status.setAttribute("role", "status");
+  results.after(status);
+
   let selected = -1;
+  let dismissed = false;
+  const errorMessages = new Map([
+    ["network", "네트워크 연결 문제로 검색 데이터를 가져오지 못했습니다."],
+    ["unavailable", "검색 데이터 파일을 사용할 수 없습니다."],
+    ["invalid", "검색 데이터 형식을 읽을 수 없습니다."],
+    ["setup", "검색을 준비하는 중 문제가 발생했습니다."],
+  ]);
   const syncResults = () => {
     selected = -1;
     input.removeAttribute("aria-activedescendant");
-    input.setAttribute("aria-expanded", String(results.children.length > 0));
+    results.hidden = dismissed;
+    input.setAttribute("aria-expanded", String(!dismissed && results.children.length > 0));
+    status.textContent = dismissed || !input.value.trim() || results.children.length
+      ? ""
+      : input.getAttribute("aria-busy") === "true" ? "검색 준비 중…"
+        : errorMessages.get(input.dataset.searchError) ?? "검색 결과가 없습니다.";
     Array.from(results.children).forEach((item, index) => {
       item.id = `book-search-result-${index}`;
       item.setAttribute("role", "option");
@@ -22,12 +39,27 @@
   };
   syncResults();
   new MutationObserver(syncResults).observe(results, { childList: true });
+  new MutationObserver(syncResults).observe(input, { attributeFilter: ["aria-busy"] });
+  input.addEventListener("input", () => {
+    dismissed = false;
+    syncResults();
+  });
 
   const navigationKeys = ["ArrowDown", "ArrowUp", "Enter"];
   input.addEventListener("keydown", (event) => {
     if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === "Escape" && !dismissed && input.value.trim()) {
+      event.preventDefault();
+      dismissed = true;
+      syncResults();
+      return;
+    }
     const items = results.children;
     if (!items.length || !navigationKeys.includes(event.key)) return;
+    if (dismissed && event.key !== "Enter") {
+      dismissed = false;
+      syncResults();
+    }
 
     if (event.key === "Enter") {
       if (selected < 0) return;
@@ -48,10 +80,4 @@
     item.scrollIntoView({ block: "nearest" });
   });
 
-  // The theme rebuilds the result list on keyup.
-  input.addEventListener("keyup", (event) => {
-    if (!event.isComposing && navigationKeys.includes(event.key)) {
-      event.stopImmediatePropagation();
-    }
-  }, true);
 })();

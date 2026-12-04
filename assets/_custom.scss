@@ -100,8 +100,59 @@ pre code {
   overflow-wrap: anywhere;
 }
 
-.book-menu #book-search-results:has(> li) {
-  margin-block-start: 0.375rem;
+.book-toc .book-toc-content {
+  padding-inline: 0.5rem;
+}
+
+.book-toc nav ul ul {
+  padding-inline-start: 0.65em;
+}
+
+.book-search-status {
+  margin: 0;
+  font-size: var(--font-size-smallest);
+  overflow-wrap: anywhere;
+}
+
+.book-search-status:empty {
+  display: none;
+}
+
+.book-menu .book-search input {
+  display: block;
+  border-color: var(--gray-500);
+}
+
+.book-menu .book-search:has(#book-search-results:not([hidden]) > li, .book-search-status:not(:empty)) {
+  border: 1px solid var(--gray-500);
+  border-radius: var(--border-radius);
+
+  input {
+    border-color: transparent;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-link);
+    outline-offset: 1px;
+  }
+
+  #book-search-results:has(> li),
+  .book-search-status:not(:empty) {
+    border: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+}
+
+.book-menu #book-search-results:has(> li),
+.book-menu .book-search-status:not(:empty) {
+  margin-block-start: 0;
   padding: 0.25rem;
   max-height: 18rem;
   overflow-y: auto;
@@ -109,6 +160,13 @@ pre code {
   background: var(--body-background);
   border: 1px solid var(--gray-200);
   border-radius: var(--border-radius);
+}
+
+.book-menu .book-search-status:not(:empty) {
+  padding: 0.5rem 0.75rem;
+}
+
+.book-menu #book-search-results {
 
   > li > a {
     padding-inline: 0.5rem;
@@ -153,7 +211,8 @@ pre code {
 }
 
 /* 우측 TOC 현재 섹션 강조 */
-.book-toc .book-toc-content a.active {
+.book-toc .book-toc-content a.active,
+.book-header aside a.active {
   color: var(--color-link);
   font-weight: 700;
   border-inline-start: 3px solid var(--color-link);

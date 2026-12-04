@@ -7,7 +7,9 @@
     return;
   }
 
-  const tocLinks = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const tocLinks = Array.from(document.querySelectorAll(
+    '.book-toc .book-toc-content a[href^="#"], .book-header aside a[href^="#"]'
+  ));
   if (tocLinks.length === 0) {
     return;
   }
@@ -16,7 +18,8 @@
   for (const link of tocLinks) {
     const id = decodeURIComponent(link.hash.slice(1));
     if (id) {
-      linkById.set(id, link);
+      if (!linkById.has(id)) linkById.set(id, []);
+      linkById.get(id).push(link);
     }
   }
 
@@ -35,14 +38,21 @@
   };
 
   const setActive = (id) => {
-    const activeLink = linkById.get(id);
-    if (!activeLink || activeLink.classList.contains("active")) {
+    const activeLinks = linkById.get(id);
+    if (!activeLinks || activeLinks[0].classList.contains("active")) {
       return;
     }
 
     clearActive();
-    activeLink.classList.add("active");
-    activeLink.setAttribute("aria-current", "location");
+    for (const link of activeLinks) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "location");
+      if (!toc.contains(link) || !toc.clientHeight) continue;
+      const bounds = toc.getBoundingClientRect();
+      const item = link.getBoundingClientRect();
+      if (item.top < bounds.top) toc.scrollTop += item.top - bounds.top;
+      if (item.bottom > bounds.bottom) toc.scrollTop += item.bottom - bounds.bottom;
+    }
   };
 
   const updateActive = () => {
