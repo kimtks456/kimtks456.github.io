@@ -5,10 +5,10 @@ date: 2026-05-04
 ---
 
 > ArgoCD 는 **K8s 클러스터의 실제 상태를 git 에 적힌 manifest 와 일치시키는 GitOps continuous delivery 도구**.
-> 빌드는 안 한다 — 그건 CI 의 일이다. ArgoCD 의 일은 *git 의 선언* 을 *클러스터의 실제* 로 옮기는 것 단 하나.
-> 출처: [Argo CD docs — What Is Argo CD](https://argo-cd.readthedocs.io/en/stable/)
+> 빌드는 안 한다 - 그건 CI 의 일이다. ArgoCD 의 일은 *git 의 선언* 을 *클러스터의 실제* 로 옮기는 것 단 하나.
+> 출처: [Argo CD docs - What Is Argo CD](https://argo-cd.readthedocs.io/en/stable/)
 >
-> GitOps 자체의 정의·배경·역사 (왜 push 모델에서 pull 로 왔는지) 는 [DevOps/GitOps/1. GitOps — 정의·배경·역사](../GitOps/1_concept.md) 참조. 본 문서는 그 *구체 구현체* 인 ArgoCD 만 다룬다.
+> GitOps 자체의 정의·배경·역사 (왜 push 모델에서 pull 로 왔는지) 는 [DevOps/GitOps/1. GitOps - 정의·배경·역사](../GitOps/1_concept.md) 참조. 본 문서는 그 *구체 구현체* 인 ArgoCD 만 다룬다.
 
 ---
 
@@ -23,7 +23,7 @@ date: 2026-05-04
 핵심 책임:
 - **git 의 manifest 를 K8s 에 apply** (선언 → 실제)
 - **drift 감지** (누가 클러스터를 손으로 바꾸면 OutOfSync 표시)
-- **self-heal** (선택적) — 손으로 바꾼 변경을 git 기준으로 자동 되돌림
+- **self-heal** (선택적) - 손으로 바꾼 변경을 git 기준으로 자동 되돌림
 - **상태 시각화** (UI 로 각 Application 의 healthy/synced 표시)
 - **rollback** = `git revert`
 
@@ -31,7 +31,7 @@ date: 2026-05-04
 
 ---
 
-## 2. Pull-based vs Push-based — ArgoCD 의 본질적 차별점
+## 2. Pull-based vs Push-based - ArgoCD 의 본질적 차별점
 
 ### 2.1. 두 모델 비교
 
@@ -47,7 +47,7 @@ date: 2026-05-04
 
 ### 2.2. 왜 pull-based 인가
 
-> 출처: [OpenGitOps 4 Principles](https://opengitops.dev/) — *"continuously reconciled"* 원칙.
+> 출처: [OpenGitOps 4 Principles](https://opengitops.dev/) - *"continuously reconciled"* 원칙.
 
 핵심은 **git 이 단일 진실의 출처(SSOT)** 라는 것.
 - Push 모델은 *"git → CI → 클러스터"* 의 *순간적 전달*. 클러스터가 그 후 바뀌어도 git 은 모름
@@ -57,7 +57,7 @@ date: 2026-05-04
 
 ---
 
-## 3. CI 와의 역할 분담 — 표준 흐름
+## 3. CI 와의 역할 분담 - 표준 흐름
 
 ```text
 [code repo] ── push ──┐
@@ -113,7 +113,7 @@ CI 에서 `kubectl apply` 만 잘 돌려도 배포 자체는 된다. ArgoCD 를 
 
 ### 4.4. 멀티 클러스터 / 멀티 환경
 
-> 출처: [Argo CD — Multiple Clusters](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#clusters)
+> 출처: [Argo CD - Multiple Clusters](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#clusters)
 
 같은 ArgoCD 인스턴스가 여러 클러스터(dev/stage/prod)를 동시에 관리. 환경별 manifest 디렉토리 구조 + ApplicationSet 으로 패턴화.
 
@@ -130,7 +130,7 @@ CI 에서 `kubectl apply` 만 잘 돌려도 배포 자체는 된다. ArgoCD 를 
 
 - code repo 에 push 한다고 ArgoCD 가 직접 보지는 않음 (보통은)
 - ArgoCD 는 **manifest repo** 를 본다. CI 가 *"image tag 만 갈아끼우는 commit"* 을 manifest repo 에 만들어 줘야 ArgoCD 가 인지
-- 즉 **repo 를 둘로 나누는 게 표준** — code repo 와 manifest repo. (한 repo 에 함께 둘 수도 있지만 권한 분리 어려워짐)
+- 즉 **repo 를 둘로 나누는 게 표준** - code repo 와 manifest repo. (한 repo 에 함께 둘 수도 있지만 권한 분리 어려워짐)
 
 ### 5.2. *"그럼 CI 는 뭐가 다른 거? Jenkins 면 다 되는 거 아닌가?"*
 
@@ -142,26 +142,26 @@ CI 에서 `kubectl apply` 만 잘 돌려도 배포 자체는 된다. ArgoCD 를 
 
 - 안 함. 그게 GitOps 원칙
 - 빌드 = code → artifact (image). 외부 행위. *git 의 선언을 클러스터에 옮기는* 일과 분리되어야 함
-- 만약 *"CD 만 ArgoCD 라면 CI 안에 image build 도 들어가는 게 어울리지 않나"* 싶다면 — 그게 정확. CI 와 CD 가 분리되는 게 GitOps 의 전제
+- 만약 *"CD 만 ArgoCD 라면 CI 안에 image build 도 들어가는 게 어울리지 않나"* 싶다면 - 그게 정확. CI 와 CD 가 분리되는 게 GitOps 의 전제
 
 ### 5.4. *"webhook vs polling, 뭐가 좋아요?"*
 
 - ArgoCD 는 default 3 분 polling. webhook 설정 시 즉시 반영
-- Polling 만으로도 운영 가능. webhook 은 반응성 향상용 — *(개인 추론)*
+- Polling 만으로도 운영 가능. webhook 은 반응성 향상용 - *(개인 추론)*
 
 ---
 
 ## 6. 참고 (출처)
 
 ### 1차 출처
-- [Argo CD — What Is Argo CD](https://argo-cd.readthedocs.io/en/stable/) — 기본 정의·구조
-- [Argo CD — Architectural Overview](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/)
-- [Argo CD — Declarative Setup](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/) — Application / ApplicationSet 정의
-- [Argo CD — Sync Policies & Self-Heal](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
+- [Argo CD - What Is Argo CD](https://argo-cd.readthedocs.io/en/stable/) - 기본 정의·구조
+- [Argo CD - Architectural Overview](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/)
+- [Argo CD - Declarative Setup](https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/) - Application / ApplicationSet 정의
+- [Argo CD - Sync Policies & Self-Heal](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
 ### GitOps 원칙
-- [OpenGitOps — Principles](https://opengitops.dev/)
-- [gitops.tech — What is GitOps?](https://www.gitops.tech/)
+- [OpenGitOps - Principles](https://opengitops.dev/)
+- [gitops.tech - What is GitOps?](https://www.gitops.tech/)
 
 ### 본 사이트 내 관련 문서
-- [Kafka/실습/1. 설계v1 - GitOps](../../kafka/practice/design_v1_gitops.md) — GitOps 원칙을 Kafka 도입 시 어떻게 적용할지 (ArgoCD 가 그 실현 도구 중 하나)
+- [Kafka/실습/1. 설계v1 - GitOps](../../kafka/practice/design_v1_gitops.md) - GitOps 원칙을 Kafka 도입 시 어떻게 적용할지 (ArgoCD 가 그 실현 도구 중 하나)

@@ -117,7 +117,7 @@ CREATE TABLE if_movie (
 
 ## 4. Job 설계
 
-### 4-1. 예제 1 — trigger 기반 알림 재발송
+### 4-1. 예제 1 - trigger 기반 알림 재발송
 
 ```
 notificationResendJob
@@ -175,7 +175,7 @@ return new JobBuilder("notificationResendJob", jobRepository)
 
 ---
 
-### 4-2. 예제 2 — schedule 기반 알림 재발송
+### 4-2. 예제 2 - schedule 기반 알림 재발송
 
 ```
 NotificationResendScheduler
@@ -202,7 +202,7 @@ scheduledNotificationResendJob
 
 ---
 
-### 4-3. 예제 3 — schedule 기반 영화 데이터 적재
+### 4-3. 예제 3 - schedule 기반 영화 데이터 적재
 
 ```
 MovieLoadScheduler
@@ -254,8 +254,8 @@ public class FeignMovieItemReader implements ItemReader<MovieApiDto> {
 
 | 상황 | 전략 |
 |---|---|
-| 일시적 오류 (네트워크, DB 커넥션 등) | **Retry** — 같은 요청이 성공할 수 있음 |
-| 데이터 오류 (파싱 실패, 유효성 위반) | **Skip** — 재시도해도 동일하게 실패함 |
+| 일시적 오류 (네트워크, DB 커넥션 등) | **Retry** - 같은 요청이 성공할 수 있음 |
+| 데이터 오류 (파싱 실패, 유효성 위반) | **Skip** - 재시도해도 동일하게 실패함 |
 | Skip된 항목의 재처리 | Trigger: 다음 실행에 다시 FAILED로 남아있으므로 자연히 재시도됨 |
 
 ### 5-2. 예제별 정책

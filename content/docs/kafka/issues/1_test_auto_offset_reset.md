@@ -1,5 +1,5 @@
 ---
-title: "Kafka 통합 테스트 — auto-offset-reset 미설정 시 메시지 유실"
+title: "Kafka 통합 테스트 - auto-offset-reset 미설정 시 메시지 유실"
 weight: 1
 date: 2026-05-11
 ---
@@ -20,7 +20,7 @@ Actually, there were zero interactions with this mock.
 영향 테스트:
 - `OrderEventFlowTest.주문_이벤트_발행_후_컨슈머_수신()`
 - `OrderPubSubTest.여러_이벤트_연속_발행_모두_수신()`
-- `OrderIdempotencyTest.어노테이션_없을때_동일_eventId_두번_발행_두번_모두_처리()` — latch.await(5s) timeout
+- `OrderIdempotencyTest.어노테이션_없을때_동일_eventId_두번_발행_두번_모두_처리()` - latch.await(5s) timeout
 
 ---
 

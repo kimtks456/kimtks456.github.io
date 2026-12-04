@@ -5,18 +5,18 @@ date: 2026-05-04
 ---
 
 > 본 문서는 토픽 **네이밍 컨벤션** 을 정한다.
-> 출처: [Confluent — *Kafka Topic Naming Convention: Best Practices, Patterns, and Guidelines*](https://www.confluent.io/learn/kafka-topic-naming-convention/)
+> 출처: [Confluent - *Kafka Topic Naming Convention: Best Practices, Patterns, and Guidelines*](https://www.confluent.io/learn/kafka-topic-naming-convention/)
 >
-> 관련 문서: [5. 설계](../practice/design_v2_connect.md) — 토픽 YAML 의 위치 (`kafka-platform/topics/`).
+> 관련 문서: [5. 설계](../practice/design_v2_connect.md) - 토픽 YAML 의 위치 (`kafka-platform/topics/`).
 
 ---
 
 ## 1. Confluent 가 권장하는 4가지 구성 요소
 
-1. **Data Source / Domain** — 발생 시스템 (예: `sales`, `hr`, `product`)
-2. **Data Type / Action** — 이벤트 종류 (예: `order`, `click`, `transaction`)
-3. **Environment / Region** — 배포 컨텍스트 (`prod`/`dev` 또는 `us-east`)
-4. **Version** — 스키마 버전 (`v1`, `v2`)
+1. **Data Source / Domain** - 발생 시스템 (예: `sales`, `hr`, `product`)
+2. **Data Type / Action** - 이벤트 종류 (예: `order`, `click`, `transaction`)
+3. **Environment / Region** - 배포 컨텍스트 (`prod`/`dev` 또는 `us-east`)
+4. **Version** - 스키마 버전 (`v1`, `v2`)
 
 ---
 
@@ -33,10 +33,10 @@ date: 2026-05-04
 
 ## 3. 본 조직 채택안 (제안)
 
-**`<env>.<domain>.<event>.<version>`** — Hierarchical + Environment-Specific 결합.
+**`<env>.<domain>.<event>.<version>`** - Hierarchical + Environment-Specific 결합.
 
 - 예: `prd.order.created.v1`, `dev.payment.refunded.v2`
-- 구분자: `.` (period) 일관 사용 — Confluent 의 *"Use separators ... consistently"* 가이드 준수
+- 구분자: `.` (period) 일관 사용 - Confluent 의 *"Use separators ... consistently"* 가이드 준수
 - 환경을 prefix 로 둔 이유: ACL/권한을 환경 단위로 묶기 쉽고, 클러스터를 같이 쓸 때 분리에 유리 **(개인 추론)**
 
 ---
@@ -52,4 +52,4 @@ date: 2026-05-04
 
 ## 5. 참고
 
-- [Confluent — Kafka Topic Naming Convention](https://www.confluent.io/learn/kafka-topic-naming-convention/)
+- [Confluent - Kafka Topic Naming Convention](https://www.confluent.io/learn/kafka-topic-naming-convention/)

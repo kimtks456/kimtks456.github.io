@@ -3,6 +3,10 @@
   {{ $bookSection = "/" }}{{/* Backward compatibility */}}
 {{ end }}
 
+{{ if eq .Section "personal" }}
+  {{ $bookSection = "/personal" }}
+{{ end }}
+
 {{ with .Site.GetPage $bookSection }}
   {{ template "book-section-children" (dict "Section" . "CurrentPage" $) }}
 {{ end }}

@@ -5,7 +5,7 @@ date: 2026-05-04
 ---
 
 > 본 문서는 메시지의 **직렬화 포맷·Schema Registry·호환성 정책·버전 관리** 를 정한다.
-> 본 시점에는 결정 단계 — 후보를 정리하고 비교하며, 본 조직 결정이 내려지면 §5 에 채워 넣는다.
+> 본 시점에는 결정 단계 - 후보를 정리하고 비교하며, 본 조직 결정이 내려지면 §5 에 채워 넣는다.
 >
 > 관련 문서:
 > - 토픽 이름의 `.v1` `.v2` 부분: [3. Topic 설계](./3_topic_design.md) §1, §3
@@ -15,7 +15,7 @@ date: 2026-05-04
 
 ## 1. 직렬화 포맷 비교
 
-> 출처: [Confluent — Schema Registry Concepts (Schema Formats)](https://docs.confluent.io/platform/current/schema-registry/index.html)
+> 출처: [Confluent - Schema Registry Concepts (Schema Formats)](https://docs.confluent.io/platform/current/schema-registry/index.html)
 
 | 포맷 | 스키마 필요 | 장점 | 단점 | 비고 |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ date: 2026-05-04
 | **JSON (스키마 없음)** | ❌ | 진입 장벽 낮음 | **schema drift 위험** · 운영급 비추 *(개인 추론)* | 빠른 PoC 외에는 비권장 |
 | **String / ByteArray** | ❌ | 단순 | 도메인 의미 0 | 메타·로그 wrapper 가 아니면 비추 |
 
-→ 본 조직 default 후보: **Avro + Schema Registry** (Confluent 표준). 단, 이미 Protobuf 쓰는 도메인이 있다면 Protobuf 도 허용 — *(미정)*
+→ 본 조직 default 후보: **Avro + Schema Registry** (Confluent 표준). 단, 이미 Protobuf 쓰는 도메인이 있다면 Protobuf 도 허용 - *(미정)*
 
 ---
 
@@ -48,7 +48,7 @@ date: 2026-05-04
 
 ## 3. 호환성 정책 (Schema Evolution)
 
-> 출처: [Confluent — Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
+> 출처: [Confluent - Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 
 Schema Registry 가 표준화한 호환성 모드:
 
@@ -60,13 +60,13 @@ Schema Registry 가 표준화한 호환성 모드:
 | `FORWARD_TRANSITIVE` | 위와 같되 모든 이전 버전 | OK | OK |
 | `FULL` | BACKWARD + FORWARD 둘 다 | OK | OK |
 | `FULL_TRANSITIVE` | FULL + 모든 이전 버전 | OK | OK |
-| `NONE` | 호환성 검사 안 함 | — | — |
+| `NONE` | 호환성 검사 안 함 | - | - |
 
-→ 본 조직 default 후보: **`BACKWARD`** (Confluent default). 단, 사용 패턴(여러 Consumer 가 schema 갱신 속도 차이가 클 때)에 따라 `FULL` 검토 — *(미정)*
+→ 본 조직 default 후보: **`BACKWARD`** (Confluent default). 단, 사용 패턴(여러 Consumer 가 schema 갱신 속도 차이가 클 때)에 따라 `FULL` 검토 - *(미정)*
 
 ---
 
-## 4. 버전 관리 — 토픽 명과의 관계
+## 4. 버전 관리 - 토픽 명과의 관계
 
 [3. Topic 설계 §3](./3_topic_design.md) 의 `<env>.<domain>.<event>.<version>` 에서 *version* 은 **schema 의 호환성을 깨는 변경(breaking change)** 시에만 올린다.
 
@@ -83,19 +83,19 @@ Schema Registry 가 표준화한 호환성 모드:
 
 | 항목 | 결정 |
 |---|---|
-| 직렬화 포맷 | **(미정)** — Avro 후보 우세, 환경 결정 후 확정 |
-| Schema Registry | **(미정)** — [2. GitOps 기반 설계 §4 실행 환경](../practice/design_v1_gitops.md) 결정 후 자동 결정됨 |
-| 호환성 모드 (default) | **(미정)** — `BACKWARD` 후보 |
+| 직렬화 포맷 | **(미정)** - Avro 후보 우세, 환경 결정 후 확정 |
+| Schema Registry | **(미정)** - [2. GitOps 기반 설계 §4 실행 환경](../practice/design_v1_gitops.md) 결정 후 자동 결정됨 |
+| 호환성 모드 (default) | **(미정)** - `BACKWARD` 후보 |
 | 토픽 버전 vs schema 버전 분리 정책 | §4 채택 (toplevel breaking 만 토픽 v 갱신) |
-| `kafka-common-lib` 의 default Serde | 직렬화 포맷 결정 후 — [5. 설계 §4](../practice/design_v2_connect.md) `serde/` |
+| `kafka-common-lib` 의 default Serde | 직렬화 포맷 결정 후 - [5. 설계 §4](../practice/design_v2_connect.md) `serde/` |
 
 ---
 
 ## 6. 참고 (출처)
 
 ### 1차 출처 (공식)
-- [Confluent — Schema Registry Concepts](https://docs.confluent.io/platform/current/schema-registry/index.html)
-- [Confluent — Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
+- [Confluent - Schema Registry Concepts](https://docs.confluent.io/platform/current/schema-registry/index.html)
+- [Confluent - Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 - [Apache Avro Specification](https://avro.apache.org/docs/current/specification/)
 - [Protocol Buffers Language Guide](https://protobuf.dev/programming-guides/proto3/)
 

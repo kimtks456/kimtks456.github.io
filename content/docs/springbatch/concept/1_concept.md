@@ -134,9 +134,9 @@ RepeatStatus  (enum)
 
 반복 종료는 세 가지 중 하나로 결정된다.
 
-1. `RepeatStatus.FINISHED` — 콜백이 직접 종료를 선언
-2. `CompletionPolicy` — 외부에서 횟수·시간 등 조건으로 종료 판단
-3. `ExceptionHandler` — 예외를 전파하여 루프 탈출
+1. `RepeatStatus.FINISHED` - 콜백이 직접 종료를 선언
+2. `CompletionPolicy` - 외부에서 횟수·시간 등 조건으로 종료 판단
+3. `ExceptionHandler` - 예외를 전파하여 루프 탈출
 
 ### 8.2. 배치 적용 예시
 

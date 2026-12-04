@@ -118,7 +118,7 @@ JPA 엔티티 클래스명이 `Order`일 때 JPQL에서 `FROM Order o`를 사용
 | 방식 | JPQL 스트리밍 커서 | OFFSET/LIMIT 페이지네이션 |
 | 트랜잭션 | 커서가 청크 경계를 넘어 유지됨 | 각 페이지가 독립 트랜잭션 |
 | 읽기 대상 수정 시 | 안전 (커서 기반) | **데이터 밀림 발생** (처리 후 OFFSET 틀어짐) |
-| 샘플 채택 | **SampleJpaJobConfig** | — |
+| 샘플 채택 | **SampleJpaJobConfig** | - |
 
 → 처리 후 상태가 바뀌는 쿼리에는 `JpaCursorItemReader` 사용.
 

@@ -482,7 +482,7 @@ tasks.named<Jar>("jar") {
 |------|----------|-----------|
 | `subprojects {}` | `include()`된 모든 서브모듈 | **제외** |
 | `allprojects {}` | 루트 + 모든 서브모듈 | **포함** |
-| `project(":name") {}` | 지정한 모듈 하나 | — |
+| `project(":name") {}` | 지정한 모듈 하나 | - |
 
 ```kotlin
 // 루트 build.gradle.kts
@@ -650,6 +650,6 @@ dependencies {
 
 ## 6. 참고
 
-- [Gradle 공식 — Build Script Basics](https://docs.gradle.org/current/userguide/writing_build_scripts.html)
-- [Gradle 공식 — Dependency Configurations](https://docs.gradle.org/current/userguide/declaring_dependencies.html)
-- [Gradle 공식 — Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html)
+- [Gradle 공식 - Build Script Basics](https://docs.gradle.org/current/userguide/writing_build_scripts.html)
+- [Gradle 공식 - Dependency Configurations](https://docs.gradle.org/current/userguide/declaring_dependencies.html)
+- [Gradle 공식 - Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html)

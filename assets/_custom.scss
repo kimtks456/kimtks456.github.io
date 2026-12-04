@@ -1,5 +1,5 @@
 /* assets/_custom.scss */
-/* Claude / Claude Code UI 스타일 — 따뜻한 상아색 + 코럴 오렌지 악센트 */
+/* Claude / Claude Code UI 스타일 - 따뜻한 상아색 + 코럴 오렌지 악센트 */
 
 :root {
   /* 본문 배경 - 클로드 상아색 */
@@ -64,6 +64,28 @@ pre code {
 }
 
 /* 활성 메뉴 항목 강조 */
+.book-space-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 1rem;
+  border: 1px solid var(--gray-500);
+
+  a {
+    justify-content: center;
+    min-height: 1.5rem;
+  }
+
+  a + a {
+    border-inline-start: 1px solid var(--gray-500);
+  }
+
+  a[aria-current="true"] {
+    color: var(--color-visited-link);
+    background: var(--body-background);
+    box-shadow: inset 0 -2px var(--color-link);
+  }
+}
+
 .book-menu a.active {
   font-weight: 700;
 }

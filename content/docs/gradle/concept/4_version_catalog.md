@@ -9,7 +9,7 @@ date: 2026-05-10
 
 ---
 
-## 1. 도입 전 — 기존 버전 관리 방식들
+## 1. 도입 전 - 기존 버전 관리 방식들
 
 ### 방법 A: 문자열 하드코딩
 
@@ -217,6 +217,6 @@ subprojects {
 
 ## 참고
 
-- [Gradle 공식 — Sharing dependency versions between projects](https://docs.gradle.org/current/userguide/platforms.html)
-- [Gradle 공식 — Version Catalogs](https://docs.gradle.org/current/userguide/version_catalogs.html)
-- [Spring Boot — Dependency Management](https://docs.spring.io/spring-boot/docs/current/gradle-plugin/reference/htmlsingle/#managing-dependencies)
+- [Gradle 공식 - Sharing dependency versions between projects](https://docs.gradle.org/current/userguide/platforms.html)
+- [Gradle 공식 - Version Catalogs](https://docs.gradle.org/current/userguide/version_catalogs.html)
+- [Spring Boot - Dependency Management](https://docs.spring.io/spring-boot/docs/current/gradle-plugin/reference/htmlsingle/#managing-dependencies)

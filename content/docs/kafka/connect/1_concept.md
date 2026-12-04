@@ -15,7 +15,7 @@ date: 2026-05-02
 
 ## 1. Connect 개념
 
-> 출처: [Confluent — Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
+> 출처: [Confluent - Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
 
 ### 1.1. Connect 란 무엇인가
 
@@ -23,7 +23,7 @@ date: 2026-05-02
 > *"You can deploy Kafka Connect as a ... distributed, scalable, fault-tolerant service supporting an entire organization."*
 > *"a separate framework layer above the Kafka cluster itself."*
 
-Connect 는 **Kafka 브로커 안에서 도는 게 아니다**. broker 와는 별개의 JVM 프로세스 군(Worker cluster)을 별도 운영한다. 하는 일은 단 하나 — *Kafka 와 외부 시스템 간 데이터 이동을 표준화된 컴포넌트로 처리하기*.
+Connect 는 **Kafka 브로커 안에서 도는 게 아니다**. broker 와는 별개의 JVM 프로세스 군(Worker cluster)을 별도 운영한다. 하는 일은 단 하나 - *Kafka 와 외부 시스템 간 데이터 이동을 표준화된 컴포넌트로 처리하기*.
 
 이를 위해 Connect 가 책임지는 것:
 - **데이터 이동의 양방향 추상화** (외부 → Kafka, Kafka → 외부)
@@ -63,7 +63,7 @@ Connect 는 **Kafka 브로커 안에서 도는 게 아니다**. broker 와는 �
 
 | 개념 | 정의 (공식 인용) | 실체 |
 |---|---|---|
-| **Connector** | *"a logical job that is responsible for managing the copying of data between Kafka and another system"* | **논리적 작업 정의**. YAML/JSON 한 장. 어떤 시스템·어떤 토픽·어떤 변환·어떤 인증 — 선언형 설정 |
+| **Connector** | *"a logical job that is responsible for managing the copying of data between Kafka and another system"* | **논리적 작업 정의**. YAML/JSON 한 장. 어떤 시스템·어떤 토픽·어떤 변환·어떤 인증 - 선언형 설정 |
 | **Task** | *"the main actor in the data model for Connect. Each connector instance coordinates a set of tasks that copy data"* | Connector 가 띄우는 **실행 단위**. `tasks.max=4` 면 task 4 개. 각 task 가 토픽 파티션을 분담해 처리 |
 | **Worker** | (개념적) Connector/Task 를 실행하는 **JVM 프로세스** | OS 프로세스. distributed mode 에서 N 대가 한 클러스터를 이룸 |
 
@@ -98,7 +98,7 @@ Connect 의 데이터 처리 파이프라인 안에서 함께 쓰이는 보조 �
 
 → Connector 자체와 **분리되어 있어**, 같은 Avro Converter 를 Source 와 Sink, 그리고 서로 다른 외부 시스템용 Connector 가 동시에 재사용 가능.
 
-#### Transform (SMT — Single Message Transforms)
+#### Transform (SMT - Single Message Transforms)
 
 > *"Connectors can be configured with transformations to make simple and lightweight modifications to individual messages. A transform accepts one record as an input and outputs a modified record."*
 
@@ -142,7 +142,7 @@ errors.deadletterqueue.context.headers.enable = true
 
 ### 1.7. 데이터 처리 흐름 (Sink Connector 일반)
 
-Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종류와 무관**:
+Sink Connector 가 한 batch 를 처리하는 흐름 - **외부 시스템 종류와 무관**:
 
 ```text
 1. Worker 의 SinkTask 가 토픽 partition 들을 consume (Kafka consumer 로 동작)
@@ -171,7 +171,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 
 ---
 
-## 2. Connect 와 broker 의 경계 — 자원 분리
+## 2. Connect 와 broker 의 경계 - 자원 분리
 
 ### 2.1. 통신 구간별 책임
 
@@ -203,7 +203,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 > *"If you add a worker, shut down a worker, or a worker fails unexpectedly, the rest of the workers acknowledge this and coordinate to redistribute connectors and tasks across the updated set of available workers."*
 > *"Behind the scenes, connect workers use consumer groups to coordinate and rebalance."*
 
-→ Worker 가 죽으면 살아있는 Worker 들이 그 task 를 자동 인계. **별도 클러스터 매니저(ZooKeeper, etcd) 불필요** — Kafka 의 컨슈머 그룹 프로토콜을 그대로 재사용.
+→ Worker 가 죽으면 살아있는 Worker 들이 그 task 를 자동 인계. **별도 클러스터 매니저(ZooKeeper, etcd) 불필요** - Kafka 의 컨슈머 그룹 프로토콜을 그대로 재사용.
 
 ### 3.2. 상태 저장소 = Kafka 내부 토픽 3 종
 
@@ -220,7 +220,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 ### 3.3. 한계 (정직하게)
 
 공식 문서가 명시한 한계:
-> *"failed tasks themselves don't trigger rebalancing — only worker failures do."*
+> *"failed tasks themselves don't trigger rebalancing - only worker failures do."*
 
 → **task 가 예외로 죽어도 자동 rebalance 일어나지 않음**. Worker 단위 장애만 자동 복구. Task-level 실패는:
 - `errors.retry.timeout` 으로 재시도
@@ -231,7 +231,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 
 ## 4. 시스템 자원 산정
 
-> 본 절은 운영 가이드라인 — 일부는 **(개인 정리)**. 정확한 수치는 워크로드 의존이며 공식 표는 없음.
+> 본 절은 운영 가이드라인 - 일부는 **(개인 정리)**. 정확한 수치는 워크로드 의존이며 공식 표는 없음.
 
 ### 4.1. broker 와 분리된 자원
 - broker cluster 와 Connect cluster 는 **서로 다른 노드(Pod / VM)** 에 띄움
@@ -274,7 +274,7 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 
 ## 6. 본 조직에서의 위치
 
-> Cf. [실습/2. 설계v2 - Connect 적용](../practice/design_v2_connect.md) — Connect 는 **Connector 선언형 YAML** 로 `kafka-platform/connectors/` 에 들어간다.
+> Cf. [실습/2. 설계v2 - Connect 적용](../practice/design_v2_connect.md) - Connect 는 **Connector 선언형 YAML** 로 `kafka-platform/connectors/` 에 들어간다.
 
 - 단순 변환 + 외부 적재는 Connect 로 처리 → consumer 코드 0 줄
 - 복잡한 변환·집계가 필요하면 별도 도메인 서비스로 분리
@@ -287,6 +287,6 @@ Sink Connector 가 한 batch 를 처리하는 흐름 — **외부 시스템 종�
 ## 7. 참고 (출처)
 
 ### 1차 출처 (Apache / Confluent 공식)
-- [Apache Kafka 공식 — Kafka Connect 챕터](https://kafka.apache.org/documentation/#connect)
-- [Confluent — Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
-- [Confluent — Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)
+- [Apache Kafka 공식 - Kafka Connect 챕터](https://kafka.apache.org/documentation/#connect)
+- [Confluent - Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
+- [Confluent - Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)

@@ -1,5 +1,5 @@
 ---
-title: "@IdempotentConsumer — 멱등성 패턴 설계 분석"
+title: "@IdempotentConsumer - 멱등성 패턴 설계 분석"
 weight: 4
 date: 2026-05-11
 ---
@@ -10,7 +10,7 @@ date: 2026-05-11
 
 ---
 
-## 1. 핵심 개념 — Redis `SET NX`
+## 1. 핵심 개념 - Redis `SET NX`
 
 `SET NX`는 "SET if Not eXists(존재하지 않을 때만 저장)"의 Redis 명령어 옵션이다. Spring Data Redis에서는 `setIfAbsent()`로 제공한다.
 
@@ -22,7 +22,7 @@ date: 2026-05-11
 
 **`SET NX`의 해결:**
 1. 컨슈머 A와 B가 동시에 `SET NX "idempotency:123"`을 요청
-2. Redis는 싱글 스레드 기반이므로 단 하나의 요청만 승인(true 반환) — 원자성 보장
+2. Redis는 싱글 스레드 기반이므로 단 하나의 요청만 승인(true 반환) - 원자성 보장
 3. 늦은 컨슈머 B는 거절(false 반환)
 4. 거절당한 B는 조용히 로직을 스킵(`return null`)
 
@@ -101,7 +101,7 @@ try {
 4. Redis에 TTL 시간만큼 Key가 남아있음
 5. Kafka가 다른 컨슈머에게 재할당하지만, 새 컨슈머는 Key를 보고 "이미 처리됨"으로 간주 → **메시지 유실**
 
-**대응 전략 — TTL을 짧게**
+**대응 전략 - TTL을 짧게**
 
 | TTL 길이 | Zombie Lock 영향 | 중복 방지 범위 |
 |----------|-----------------|---------------|

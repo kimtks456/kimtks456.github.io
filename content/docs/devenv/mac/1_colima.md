@@ -1,5 +1,5 @@
 ---
-title: "1. Colima — Mac Docker 환경 설정"
+title: "1. Colima - Mac Docker 환경 설정"
 weight: 1
 date: 2026-05-10
 ---
@@ -67,17 +67,17 @@ Docker Desktop을 전혀 설치하지 않아도 되므로 라이선스 문제가
 brew install colima docker docker-compose
 ```
 
-- `colima` — VM + containerd 런타임
-- `docker` — Docker CLI (도커 데몬이 아닌 클라이언트만)
-- `docker-compose` — Compose CLI
+- `colima` - VM + containerd 런타임
+- `docker` - Docker CLI (도커 데몬이 아닌 클라이언트만)
+- `docker-compose` - Compose CLI
 
-> **Note — QEMU 불필요 (Apple Silicon + macOS 13 이상)**  
+> **Note - QEMU 불필요 (Apple Silicon + macOS 13 이상)**  
 > Colima는 VM 백엔드로 QEMU 또는 Apple의 Virtualization.Framework(vz) 중 하나를 선택한다.  
 > Apple Silicon(M1/M2/M3) + macOS 13 이상 조합에서는 vz 백엔드가 기본값이므로 `brew install qemu`는 필요 없다.  
 > `colima status` 출력에 `macOS Virtualization.Framework`가 표시되면 QEMU는 사용되지 않는다.  
 > Intel Mac이거나 `--vm-type=qemu`를 명시한 경우에만 QEMU가 필요하다.
 
-### Docker Desktop이 이미 설치된 경우 — brew 버전으로 전환
+### Docker Desktop이 이미 설치된 경우 - brew 버전으로 전환
 
 Docker Desktop을 먼저 설치했다면 `docker`·`docker-compose` 바이너리가 Docker Desktop 것을 가리키고 있을 수 있다.  
 `which docker` 출력이 `/Applications/Docker.app/...` 또는 `/usr/local/bin/docker`(Docker Desktop 심볼릭 링크)이면 아래 절차로 전환한다.
@@ -173,7 +173,7 @@ export DOCKER_HOST=unix:///Users/kimsan/.colima/default/docker.sock
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 ```
 
-`TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE` — Ryuk(리소스 정리) 컨테이너가 호스트 소켓을 마운트할 경로.  
+`TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE` - Ryuk(리소스 정리) 컨테이너가 호스트 소켓을 마운트할 경로.  
 이 값이 없으면 Colima 소켓의 전체 경로(`/Users/...`)를 컨테이너 내부에 마운트하려다 실패한다.
 
 ### ~/.testcontainers.properties 방식은 동작하지 않는다
@@ -259,4 +259,4 @@ error while creating mount source path '/Users/.../.colima/default/docker.sock':
 ## 참고
 
 - [Colima GitHub](https://github.com/abiosoft/colima)
-- [Testcontainers — Docker on macOS](https://java.testcontainers.org/supported_docker_environment/)
+- [Testcontainers - Docker on macOS](https://java.testcontainers.org/supported_docker_environment/)

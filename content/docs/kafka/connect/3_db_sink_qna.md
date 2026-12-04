@@ -6,7 +6,7 @@ date: 2026-05-02
 
 > 본 문서는 sink = **관계형 DB** 라는 구체 시나리오에서 Connect 도입 시 떠올린 의문과 그 답을 정리한다.
 > Connect 의 일반 개념은 [1. Connect 개념](./1_concept.md), 모니터링 일반론은 [2. 모니터링](./2_monitoring.md).
-> 본 문서는 *DB 적재* 라는 케이스에 한정해 — connection 산정, schema 변환, batch insert, DB 측 모니터링, "그냥 직접 짜면 안 되나?" 같은 의문을 다룬다.
+> 본 문서는 *DB 적재* 라는 케이스에 한정해 - connection 산정, schema 변환, batch insert, DB 측 모니터링, "그냥 직접 짜면 안 되나?" 같은 의문을 다룬다.
 
 ---
 
@@ -22,21 +22,21 @@ date: 2026-05-02
 
 요구사항 (이전 프로젝트에서 직접 짠 consumer 가 했던 일):
 - **DB schema 에 맞춘 필드 매핑·타입 변환**
-- **Batch insert** (모아서 한 번에 INSERT — DB 부담·throughput 최적화)
+- **Batch insert** (모아서 한 번에 INSERT - DB 부담·throughput 최적화)
 - **DB connection 재사용** (매 레코드마다 새 connection 여는 것 방지)
 - **장애 격리** (DB 가 느려져도 비즈니스 서비스에 영향 없게)
 
-→ 이 4 개를 Connect 가 모두 받아낼 수 있는가? — 결론은 **그렇다** (자세히는 §3).
+→ 이 4 개를 Connect 가 모두 받아낼 수 있는가? - 결론은 **그렇다** (자세히는 §3).
 
 ---
 
-## 2. 핵심 의문 — Q&A
+## 2. 핵심 의문 - Q&A
 
 ### 2.1. "왜 Kafka 를 거치는가" 에 대한 의문
 
 | 의문 (Q) | 왜 이런 의문이 나오나 | 답 (A) |
 |---|---|---|
-| 어차피 누군가 DB connection 을 들어야 한다면, **그냥 produce 하는 곳에서 바로 INSERT 하지** 왜 Kafka 를 거치나? | Connect 도 connection 을 들어야 하니, "분리" 의 이득이 없어 보임 | 핵심은 *connection 자원의 위치*. **비즈니스 서비스에서 DB conn 을 떼어내는 것** 자체가 Kafka 의 가치 — DB 장애 격리, 버퍼, 트래픽 평탄화, 재처리, fan-out (자세히는 §3) |
+| 어차피 누군가 DB connection 을 들어야 한다면, **그냥 produce 하는 곳에서 바로 INSERT 하지** 왜 Kafka 를 거치나? | Connect 도 connection 을 들어야 하니, "분리" 의 이득이 없어 보임 | 핵심은 *connection 자원의 위치*. **비즈니스 서비스에서 DB conn 을 떼어내는 것** 자체가 Kafka 의 가치 - DB 장애 격리, 버퍼, 트래픽 평탄화, 재처리, fan-out (자세히는 §3) |
 | 그럴 거면 직접 consumer 짜는 거랑 Connect 는 뭐가 다른가? | 어차피 둘 다 별도 프로세스에서 connection 들고 INSERT 하니 똑같아 보임 | **분리 효과는 동일**. 차이는 *코드를 짤 거냐, 선언형 설정으로 처리할 거냐* 뿐 (자세히는 §4) |
 
 ### 2.2. 기능적 한계에 대한 의문
@@ -44,7 +44,7 @@ date: 2026-05-02
 | 의문 (Q) | 왜 이런 의문이 나오나 | 답 (A) | 자세히 |
 |---|---|---|---|
 | Connect 는 매 레코드마다 DB connection 을 새로 여나? | "자동" 이라 비효율적일 거란 직관적 우려 | **아니다.** task 당 단일 JDBC connection 을 유지·재사용 | §5 |
-| DB schema 에 맞춰 필드 매핑·타입 변환을 Connect 로 할 수 있나? | 직접 consumer 에서는 자바 코드로 자유롭게 했음 | **단순 변환은 SMT(Single Message Transforms) 로 가능** — 필드 rename, cast, mask, filter, route 등 | [Confluent SMT](https://docs.confluent.io/platform/current/connect/transforms/overview.html), [1. Connect 개념 §1.5](./1_concept.md) |
+| DB schema 에 맞춰 필드 매핑·타입 변환을 Connect 로 할 수 있나? | 직접 consumer 에서는 자바 코드로 자유롭게 했음 | **단순 변환은 SMT(Single Message Transforms) 로 가능** - 필드 rename, cast, mask, filter, route 등 | [Confluent SMT](https://docs.confluent.io/platform/current/connect/transforms/overview.html), [1. Connect 개념 §1.5](./1_concept.md) |
 | Batch insert 를 Connect 가 알아서 해주나? | "모아서 한 번에 INSERT" 는 직접 짠 consumer 의 핵심 최적화였음 | **JDBC Sink Connector 가 자체 지원.** `batch.size` 디폴트 3000 | [JDBC Sink config](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) |
 | 변환이 복잡하면(여러 메시지 join, 외부 lookup, 집계) Connect 만으로 안 되지 않나? | SMT 가 단일 레코드 변환만 다룸 | **그렇다.** 그 경우엔 Kafka Streams 로 사전 변환 토픽 만들거나, 별도 도메인 서비스(`log-ingestion-service`) 로 분리 | §4.4 |
 
@@ -58,14 +58,14 @@ date: 2026-05-02
 
 ---
 
-## 3. 왜 Kafka 를 거치는가 — 분리(decoupling)가 본질
+## 3. 왜 Kafka 를 거치는가 - 분리(decoupling)가 본질
 
 ### 3.1. 두 구조 비교
 
 | 구조 | DB connection 보유 주체 | 비즈니스 서비스 부담 |
 |---|---|---|
 | **A. produce 측에서 바로 INSERT** | 비즈니스 서비스 | DB 장애·느림·락 즉시 전파. 응답 지연 |
-| **B. Kafka 경유 → Connect → DB** | Connect 클러스터. **비즈니스 서비스 0** | 0 — Kafka 에 produce 끝. DB 가 죽어도 무관 |
+| **B. Kafka 경유 → Connect → DB** | Connect 클러스터. **비즈니스 서비스 0** | 0 - Kafka 에 produce 끝. DB 가 죽어도 무관 |
 
 → Kafka 를 쓰는 이유 = **DB connection 을 비즈니스 서비스에서 떼어내는 것 자체**. Connect 든 직접 짠 consumer 든 *"비즈니스 측이 아닌 별도 프로세스가 connection 을 듦"* 효과는 동일.
 
@@ -85,7 +85,7 @@ date: 2026-05-02
 
 | 측면 | 직접 짠 Consumer | Connect Sink (JDBC) |
 |---|---|---|
-| 분리 효과 (Kafka 본질) | ✅ | ✅ — **동일** |
+| 분리 효과 (Kafka 본질) | ✅ | ✅ - **동일** |
 | 변환 (필드 rename·cast·mask 등) | 코드로 작성 | SMT 설정 |
 | Batch insert | 직접 구현 (JDBC PreparedStatement + addBatch) | `batch.size` 한 줄 |
 | Connection pool | HikariCP 등 직접 도입·튜닝 | Connector 가 task 당 단일 connection 유지 |
@@ -126,7 +126,7 @@ date: 2026-05-02
 
 ### 5.1. Connection 모델
 
-- **JDBC Sink Connector** 는 task 당 단일 JDBC connection 을 유지·재사용 *(개인 추론 — Apache 2.0 소스 기반의 일반 사실이지만 공식 docs 한 줄 인용은 미확보. 정확히는 [confluentinc/kafka-connect-jdbc](https://github.com/confluentinc/kafka-connect-jdbc) 의 `JdbcSinkTask` 코드 참조)*
+- **JDBC Sink Connector** 는 task 당 단일 JDBC connection 을 유지·재사용 *(개인 추론 - Apache 2.0 소스 기반의 일반 사실이지만 공식 docs 한 줄 인용은 미확보. 정확히는 [confluentinc/kafka-connect-jdbc](https://github.com/confluentinc/kafka-connect-jdbc) 의 `JdbcSinkTask` 코드 참조)*
 - 따라서 **동시 DB connection 상한 ≈ `tasks.max × Worker 수`** *(개인 추론)*
 
 ### 5.2. 산정 절차
@@ -189,7 +189,7 @@ date: 2026-05-02
 
 ---
 
-## 7. 본 조직 적용 — 구체 결정 (잠정)
+## 7. 본 조직 적용 - 구체 결정 (잠정)
 
 > 본 절은 *현재 조직 결정 상태*. 미정 항목은 그대로 표기.
 
@@ -199,26 +199,26 @@ date: 2026-05-02
 | Worker mode | distributed, N ≥ 3 |
 | `tasks.max` 초기값 | min(파티션 수, DB 여유 connection / Worker 수) |
 | `batch.size` | default 3000 부터 시작, `put-batch-time-ms` 보며 조정 |
-| Converter | Avro + Schema Registry — *(Schema Registry 도구 미정)* |
+| Converter | Avro + Schema Registry - *(Schema Registry 도구 미정)* |
 | 변환 | SMT (필드 rename·cast·mask) 까지만 → 더 복잡하면 별도 서비스 |
 | DLQ | `errors.tolerance=all` + DLQ 토픽 (`<connector>.dlq`) |
-| Retry | `errors.retry.timeout` 적정값 — *(미정, 도입 시 결정)* |
-| DB 풀 한도 결정 | DBA 와 협의 — *(미정)* |
-| DB 측 exporter | postgres_exporter — *(MySQL 인지 PG 인지 환경 결정 후)* |
+| Retry | `errors.retry.timeout` 적정값 - *(미정, 도입 시 결정)* |
+| DB 풀 한도 결정 | DBA 와 협의 - *(미정)* |
+| DB 측 exporter | postgres_exporter - *(MySQL 인지 PG 인지 환경 결정 후)* |
 
 ---
 
 ## 8. 참고 (출처)
 
 ### 1차 출처 (공식)
-- [Confluent — Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
-- [Confluent — JDBC Sink Connector configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
-- [Confluent — Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)
+- [Confluent - Kafka Connect Concepts](https://docs.confluent.io/platform/current/connect/concepts.html)
+- [Confluent - JDBC Sink Connector configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
+- [Confluent - Single Message Transforms Overview](https://docs.confluent.io/platform/current/connect/transforms/overview.html)
 
 ### 소스 (직접 검증 권장)
-- [confluentinc/kafka-connect-jdbc (GitHub)](https://github.com/confluentinc/kafka-connect-jdbc) — connection 관리·batch 동작의 정확한 코드 확인용
+- [confluentinc/kafka-connect-jdbc (GitHub)](https://github.com/confluentinc/kafka-connect-jdbc) - connection 관리·batch 동작의 정확한 코드 확인용
 
 ### 본 사이트 내 관련 문서
-- [1. Connect 개념](./1_concept.md) — Connect 일반 개념·HA·자원
-- [2. 모니터링](./2_monitoring.md) — JMX·Lag·표준 스택
-- [실습/2. 설계v2 - Connect 적용](../practice/design_v2_connect.md) — Connector YAML 위치 (`kafka-platform/connectors/`)
+- [1. Connect 개념](./1_concept.md) - Connect 일반 개념·HA·자원
+- [2. 모니터링](./2_monitoring.md) - JMX·Lag·표준 스택
+- [실습/2. 설계v2 - Connect 적용](../practice/design_v2_connect.md) - Connector YAML 위치 (`kafka-platform/connectors/`)

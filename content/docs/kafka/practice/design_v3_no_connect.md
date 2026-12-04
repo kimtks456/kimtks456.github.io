@@ -15,7 +15,7 @@ date: 2026-05-10
 kafka-practice/
 ├── kafka-common-lib/      # 공통 라이브러리 (변경 없음)
 ├── order-service/         # 도메인 서비스 (변경 없음)
-└── log-service/           # 신규 — Kafka → DB 적재 전담 서비스
+└── log-service/           # 신규 - Kafka → DB 적재 전담 서비스
 ```
 
 `settings.gradle.kts`:
@@ -67,8 +67,8 @@ public class SystemLogConsumer {
 }
 ```
 
-- `@IdempotentConsumer` — kafka-common-lib의 Redis 기반 멱등성 AOP 그대로 재사용
-- `@KafkaListener` — Kafka Connect 없이 Spring Kafka로 직접 소비
+- `@IdempotentConsumer` - kafka-common-lib의 Redis 기반 멱등성 AOP 그대로 재사용
+- `@KafkaListener` - Kafka Connect 없이 Spring Kafka로 직접 소비
 
 ### SystemLog (JPA 엔티티)
 

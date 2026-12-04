@@ -1,5 +1,5 @@
 ---
-title: "8. Kafka UI — 토픽·메시지·모니터링"
+title: "8. Kafka UI - 토픽·메시지·모니터링"
 weight: 1
 date: 2026-05-10
 ---
@@ -135,8 +135,8 @@ Lag가 계속 증가하면 컨슈머 처리 속도가 부족하다는 신호다.
 | 디스크 사용량 | 각 브로커의 디스크 사용량 |
 | JVM Heap | Heap Used / Max (브로커 JMX 활성화 시) |
 | 초당 메시지 처리량 | Bytes In/Out per second |
-| Under-replicated 파티션 | ISR에서 빠진 레플리카 — 0이 정상 |
-| Offline 파티션 수 | Leader 없는 파티션 — 0이어야 함 |
+| Under-replicated 파티션 | ISR에서 빠진 레플리카 - 0이 정상 |
+| Offline 파티션 수 | Leader 없는 파티션 - 0이어야 함 |
 
 > **JMX 필요 항목**: JVM Heap, Bytes In/Out 등 상세 메트릭은 브로커에 JMX가 활성화되어 있어야 수집된다.  
 > `KAFKA_JMX_PORT: 9997` 환경변수 설정 후 Kafka UI에 JMX 주소를 등록하면 된다.
@@ -170,9 +170,9 @@ Lag가 계속 증가하면 컨슈머 처리 속도가 부족하다는 신호다.
 |------|------|
 | ACL 관리 | Kafka ACL 설정·조회 UI 없음 (CLI 필요) |
 | KRaft 메타데이터 상세 | KRaft 모드에서 일부 브로커 메타데이터 미지원 |
-| 실시간 스트리밍 뷰 | 메시지 탭은 폴링 방식 — Kafka Streams 실시간 tail 아님 |
+| 실시간 스트리밍 뷰 | 메시지 탭은 폴링 방식 - Kafka Streams 실시간 tail 아님 |
 | 알람/Alert | Lag 임계치 알림 등 alerting 기능 없음 (Prometheus + Grafana 조합 필요) |
-| 프로덕션 접근 제어 | 기본 빌드에 인증 없음 — `AUTH_TYPE: LOGIN_FORM` 설정 필요 |
+| 프로덕션 접근 제어 | 기본 빌드에 인증 없음 - `AUTH_TYPE: LOGIN_FORM` 설정 필요 |
 
 ---
 

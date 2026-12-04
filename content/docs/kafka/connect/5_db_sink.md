@@ -16,7 +16,7 @@ date: 2026-05-10
 order-service (Producer)
     │  SystemLogEvent (JSON)
     ▼
-Kafka Broker — prd.log.system.v1
+Kafka Broker - prd.log.system.v1
     │
     ▼
 Kafka Connect Worker
@@ -31,7 +31,7 @@ Kafka Connect Worker
             └── batch INSERT (batch.size 개씩 묶어 1 SQL 문장으로)
                     │
                     ▼
-              PostgreSQL — system_log 테이블
+              PostgreSQL - system_log 테이블
 ```
 
 ---
@@ -229,9 +229,9 @@ curl -X DELETE http://localhost:8083/connectors/system-log-sink
 
 ## 참고 (출처)
 
-- [Confluent JDBC Sink Connector — Config Options](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
-- [Confluent — ReplaceField SMT](https://docs.confluent.io/platform/current/connect/transforms/replacefield.html)
-- [Kafka Connect — REST API](https://docs.confluent.io/platform/current/connect/references/restapi.html)
+- [Confluent JDBC Sink Connector - Config Options](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
+- [Confluent - ReplaceField SMT](https://docs.confluent.io/platform/current/connect/transforms/replacefield.html)
+- [Kafka Connect - REST API](https://docs.confluent.io/platform/current/connect/references/restapi.html)
 
 ### 본 사이트 내 관련 문서
 

@@ -1,5 +1,5 @@
 ---
-title: "Kafka 통합 테스트 — 컨테이너 종료 후 JVM hang"
+title: "Kafka 통합 테스트 - 컨테이너 종료 후 JVM hang"
 weight: 2
 date: 2026-05-11
 ---

@@ -48,8 +48,9 @@
 }
 </style>
 
+{{ $section := default "docs" .Page.Section }}
 <div class="rp-list">
-{{ range first 5 (.Site.RegularPages.ByLastmod.Reverse) }}
+{{ range first 5 (where .Site.RegularPages.ByLastmod.Reverse "Section" $section) }}
   {{ $p := .Parent }}
   {{ $pp := .Parent.Parent }}
   {{ $breadcrumb := "" }}
@@ -65,5 +66,7 @@
     </div>
     <span class="rp-date">{{ .Lastmod.Format "2006-01-02 15:04" }}</span>
   </a>
+{{ else }}
+  <p>아직 작성한 글이 없습니다.</p>
 {{ end }}
 </div>

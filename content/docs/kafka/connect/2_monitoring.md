@@ -6,7 +6,7 @@ date: 2026-05-02
 
 > 본 문서는 Kafka Connect 클러스터를 운영할 때 보아야 할 메트릭·도구·표준 스택을 정리한다.
 > sink 종류와 무관하게 통용되는 부분만 다루며, 외부 시스템(DB, ES 등) 내부 모니터링은 *그 시스템 측 가이드* 로 미룬다.
-> 출처: [Confluent — Kafka Connect Monitoring (JMX)](https://docs.confluent.io/platform/current/connect/monitoring.html)
+> 출처: [Confluent - Kafka Connect Monitoring (JMX)](https://docs.confluent.io/platform/current/connect/monitoring.html)
 >
 > 관련 문서:
 > - 개념·아키텍처·HA·자원: [1. Connect 개념](./1_concept.md)
@@ -67,7 +67,7 @@ Connect 운영자가 매일 답하고 싶은 것은 결국 다음 4 가지다:
 
 ---
 
-## 3. Consumer Lag — 별도, 매우 중요
+## 3. Consumer Lag - 별도, 매우 중요
 
 Sink Worker 는 본질적으로 **Kafka 컨슈머**. 따라서 **컨슈머 그룹 lag** 으로
 *"외부 시스템 적재가 produce 속도를 못 따라가고 있나?"* 를 본다.
@@ -82,7 +82,7 @@ JMX 의 `sink-record-active-count` 도 비슷한 신호를 주지만, **Lag 은 
 | **kafka-lag-exporter** | Prometheus exporter 형태. Grafana 대시보드와 자연스럽게 결합 |
 | **Confluent Control Center** | 상용. UI 가 정돈됨 |
 
-→ 도구 선택은 환경 결정 후 — *(미정)*
+→ 도구 선택은 환경 결정 후 - *(미정)*
 
 ---
 
@@ -94,8 +94,8 @@ Connect 가 보여주는 것은 *"외부 시스템에 batch 한 번 쓰는 데 N
 
 → 외부 시스템 자체 exporter 와 함께 운영. sink 별 구체 가이드는 해당 시스템 docs 참조:
 - DB sink 의 connection 풀 모니터링: [3. DB Sink 시나리오 Q&A](./3_db_sink_qna.md) §5
-- Elasticsearch sink: cluster stats / hot threads — *(미정, 도입 시 정리)*
-- S3 sink: S3 access log / multipart upload 실패율 — *(미정)*
+- Elasticsearch sink: cluster stats / hot threads - *(미정, 도입 시 정리)*
+- S3 sink: S3 access log / multipart upload 실패율 - *(미정)*
 
 ---
 
@@ -123,7 +123,7 @@ Connect Worker (JMX)
         └→ Grafana
 ```
 
-→ Connect / Lag / 외부 시스템 — **세 트랙을 함께 봐야** 장애 원인을 분리할 수 있음.
+→ Connect / Lag / 외부 시스템 - **세 트랙을 함께 봐야** 장애 원인을 분리할 수 있음.
 - *적재가 느림* + *Connect put-batch-time 정상* + *DB CPU 100%* → DB 측 원인
 - *적재가 느림* + *Connect put-batch-time 정상* + *DB 정상* → Worker 자원 부족
 - *적재가 느림* + *Connect put-batch-time 급증* + *DB CPU 정상* → DB connection 경합·락 의심
@@ -132,7 +132,7 @@ Connect Worker (JMX)
 
 ## 6. JMX Exporter 운영 메모 (개인 정리)
 
-> *(개인 정리)* — 운영 시 자주 꼬이는 부분.
+> *(개인 정리)* - 운영 시 자주 꼬이는 부분.
 
 - **Javaagent vs sidecar**: K8s 환경에서는 javaagent (Worker JVM 자체에 붙임) 가 단순. sidecar 는 별도 포트 expose 필요
 - **메트릭 화이트리스트**: JMX 가 노출하는 메트릭이 매우 많음 → 필요한 것만 `lowercaseOutputName` + 패턴 매치로 추리는 게 Prometheus storage 절약
@@ -154,8 +154,8 @@ Connect Worker (JMX)
 ## 8. 참고 (출처)
 
 ### 1차 출처
-- [Confluent — Kafka Connect Monitoring (JMX)](https://docs.confluent.io/platform/current/connect/monitoring.html)
-- [Apache Kafka 공식 — Connect Monitoring](https://kafka.apache.org/documentation/#connect_monitoring)
+- [Confluent - Kafka Connect Monitoring (JMX)](https://docs.confluent.io/platform/current/connect/monitoring.html)
+- [Apache Kafka 공식 - Connect Monitoring](https://kafka.apache.org/documentation/#connect_monitoring)
 
 ### 도구
 - [linkedin/Burrow](https://github.com/linkedin/Burrow)

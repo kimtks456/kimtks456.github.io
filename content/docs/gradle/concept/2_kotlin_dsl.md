@@ -139,5 +139,5 @@ Groovy 기반 레거시 프로젝트는 기능 개발 중에 마이그레이션�
 
 ## 참고
 
-- [Gradle 공식 — Kotlin DSL Primer](https://docs.gradle.org/current/userguide/kotlin_dsl.html)
-- [Gradle 공식 — Migrating build logic from Groovy to Kotlin](https://docs.gradle.org/current/userguide/migrating_from_groovy_to_kotlin_dsl.html)
+- [Gradle 공식 - Kotlin DSL Primer](https://docs.gradle.org/current/userguide/kotlin_dsl.html)
+- [Gradle 공식 - Migrating build logic from Groovy to Kotlin](https://docs.gradle.org/current/userguide/migrating_from_groovy_to_kotlin_dsl.html)

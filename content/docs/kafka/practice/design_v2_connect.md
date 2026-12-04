@@ -21,11 +21,11 @@ date: 2026-05-09
 
 ---
 
-## 2. Kafka 설정 — Hard vs Soft 구분
+## 2. Kafka 설정 - Hard vs Soft 구분
 
-### Hard 설정 (변경 불가 — 공통팀만 통제)
+### Hard 설정 (변경 불가 - 공통팀만 통제)
 
-> 안정성·데이터 정합성에 직결. `kafka-common-lib` 내 Config 클래스에서 강제 적용 — 도메인 서비스에서 오버라이드해도 lib 설정이 우선.
+> 안정성·데이터 정합성에 직결. `kafka-common-lib` 내 Config 클래스에서 강제 적용 - 도메인 서비스에서 오버라이드해도 lib 설정이 우선.
 
 | 설정 | 값 | 이유 |
 |---|---|---|
@@ -41,8 +41,8 @@ date: 2026-05-09
 
 | 설정 | 기본값 | 용도 |
 |---|---|---|
-| `linger.ms` | `20` | 배치 대기시간 — 처리량↑ vs 지연↑ 트레이드오프 |
-| `batch.size` | `16384` (16KB) | 배치 크기 — payload 크기에 맞게 조정 |
+| `linger.ms` | `20` | 배치 대기시간 - 처리량↑ vs 지연↑ 트레이드오프 |
+| `batch.size` | `16384` (16KB) | 배치 크기 - payload 크기에 맞게 조정 |
 | `max.poll.records` | `500` | consumer 1회 poll 최대 레코드 수 |
 | `session.timeout.ms` | `30000` | consumer group 이탈 판단 시간 |
 | `compression.type` | `snappy` | 처리량 많을 때 네트워크 절감 |
@@ -56,7 +56,7 @@ kafka-platform/
 ├── brokers/
 │   └── server.properties                # 브로커 공통 설정 참고본 (Hard 설정 주석 포함)
 │
-├── topics/                              # 토픽 선언 YAML — 토픽 추가 시 이 파일만 추가
+├── topics/                              # 토픽 선언 YAML - 토픽 추가 시 이 파일만 추가
 │   ├── order/
 │   │   ├── order.created.v1.yaml
 │   │   └── order.cancelled.v1.yaml
@@ -90,7 +90,7 @@ configs:
   cleanup.policy: delete
 ```
 
-### `test/docker-compose.yml` — 로컬 개발 환경
+### `test/docker-compose.yml` - 로컬 개발 환경
 
 환경별로 다른 값(`KAFKA_HOST` 등)은 `.env.dev` / `.env.qa` 파일로 분리, `--env-file` 로 주입한다.
 
@@ -115,7 +115,7 @@ docker compose --env-file .env.dev up -d
 Kafka healthy → init-kafka → create-topics.sh → topics/*.yaml 루프 → kafka-topics.sh --create --if-not-exists
 ```
 
-`--if-not-exists` 로 재시작 시 충돌 없음. 단 **config 변경(retention 등)은 자동 반영 안 됨** — `kafka-configs.sh --alter` 또는 `down -v` 후 재기동 필요.
+`--if-not-exists` 로 재시작 시 충돌 없음. 단 **config 변경(retention 등)은 자동 반영 안 됨** - `kafka-configs.sh --alter` 또는 `down -v` 후 재기동 필요.
 
 ### JDBC Sink Connector 설정 (`system-log-sink.json`)
 
@@ -159,9 +159,9 @@ Kafka healthy → init-kafka → create-topics.sh → topics/*.yaml 루프 → k
 | `consumer.override.fetch.max.wait.ms` | 1000 | fetch.min.bytes 미충족 시 최대 대기 ms |
 | `transforms` | rename, drop | camelCase→snake_case 리네임, Map 타입 context 필드 제거 |
 
-> `auto.create=false` — DDL(`system_log.ddl.sql`)은 별도 관리. Connect가 테이블을 자동 생성하지 않음.  
-> 상세 동작 원리는 [Kafka Connect — DB Sink Q&A](../connect/3_db_sink_qna.md) 참조.
-> → JDBC Sink Connector 상세 동작은 [Kafka Connect — DB Sink Q&A](../connect/3_db_sink_qna.md) 참조.
+> `auto.create=false` - DDL(`system_log.ddl.sql`)은 별도 관리. Connect가 테이블을 자동 생성하지 않음.  
+> 상세 동작 원리는 [Kafka Connect - DB Sink Q&A](../connect/3_db_sink_qna.md) 참조.
+> → JDBC Sink Connector 상세 동작은 [Kafka Connect - DB Sink Q&A](../connect/3_db_sink_qna.md) 참조.
 
 ---
 
@@ -185,7 +185,7 @@ kafka-common-lib/
     │
     ├── idempotency/                     # annotation 기반 Redis 멱등성
     │   ├── IdempotentConsumer.java      # @annotation 정의
-    │   ├── IdempotencyAspect.java       # AOP — annotation 감지·Redis 체크·skip
+    │   ├── IdempotencyAspect.java       # AOP - annotation 감지·Redis 체크·skip
     │   └── IdempotencyRedisStore.java   # Redis SET NX + TTL
     │
     ├── error/
@@ -197,7 +197,7 @@ kafka-common-lib/
 
 ---
 
-## 5. `/events` — 이벤트 POJO 설계
+## 5. `/events` - 이벤트 POJO 설계
 
 > JSON schema 는 코드 자체가 스키마. Schema Registry 없이 Jackson 직렬화.
 > JVM 환경 전제 (non-JVM 서비스가 있다면 [5. Message Format 설계](../concept/5_message_format.md) 에서 재검토 필요).
@@ -206,7 +206,7 @@ kafka-common-lib/
 
 ```java
 public record OrderCreatedEvent(
-    String eventId,          // UUID — 멱등성 키
+    String eventId,          // UUID - 멱등성 키
     String aggregateId,      // orderId
     String customerId,
     List<OrderItem> items,
@@ -233,12 +233,12 @@ public record SystemLogEvent(
 | 변경 종류 | 처리 |
 |---|---|
 | 필드 추가 | Consumer 가 모르는 필드를 무시하면 OK. 추가 후 consumer 먼저 배포 |
-| 필드 삭제·타입 변경 | **v2 토픽 신규 생성** — 하위 호환 파괴이므로 기존 토픽 수정 금지 |
+| 필드 삭제·타입 변경 | **v2 토픽 신규 생성** - 하위 호환 파괴이므로 기존 토픽 수정 금지 |
 | 필드명 변경 | 삭제 + 추가로 취급 → v2 |
 
 ---
 
-## 6. `/idempotency` — annotation 기반 Redis 멱등성
+## 6. `/idempotency` - annotation 기반 Redis 멱등성
 
 ### annotation 정의 (`IdempotentConsumer.java`)
 
@@ -251,8 +251,8 @@ public @interface IdempotentConsumer {
 }
 
 public enum IdempotencyKey {
-    EVENT_ID,       // eventId 기준 (기본 — 이벤트 중복 방지)
-    AGGREGATE_ID    // aggregateId 기준 (예: orderId — 집계 단위 중복 방지)
+    EVENT_ID,       // eventId 기준 (기본 - 이벤트 중복 방지)
+    AGGREGATE_ID    // aggregateId 기준 (예: orderId - 집계 단위 중복 방지)
 }
 ```
 
@@ -288,7 +288,7 @@ public void handle(OrderCreatedEvent event) {
 
 ---
 
-## 7. `/error` — DLT 설계
+## 7. `/error` - DLT 설계
 
 ### 케이스별 처리
 
@@ -296,7 +296,7 @@ public void handle(OrderCreatedEvent event) {
 |---|---|
 | 역직렬화 실패 | DLT 로 raw bytes 발행 후 offset commit |
 | 비즈니스 예외 | DLT 발행 후 offset commit (무한 재시도 방지) |
-| 멱등성 중복 감지 | skip — DLT 발행 없음 |
+| 멱등성 중복 감지 | skip - DLT 발행 없음 |
 
 ### DLT 토픽 네이밍
 
@@ -316,7 +316,7 @@ prd.order.created.v1  →  (처리 실패)  →  prd.order.created.v1.DLT
 
 ---
 
-## 8. 로그 이벤트 스키마 귀속 — 분석
+## 8. 로그 이벤트 스키마 귀속 - 분석
 
 **질문**: 각 시스템 로그를 Kafka → DB sink 할 때, 로그 이벤트 스키마를 `/events/log/` POJO 로 정의해야 하나, Connect 설정(SMT)에서만 처리해야 하나?
 
@@ -325,7 +325,7 @@ prd.order.created.v1  →  (처리 실패)  →  prd.order.created.v1.DLT
 | **A. `/events/log/` POJO 정의** | 스키마가 Java 코드로 명시. producer type-safe. Connect 는 단순 sink. | 로그 필드가 공통 표준화 가능한 경우. 모든 서비스가 common-lib 사용하는 경우 |
 | **B. `Map<String, Object>` 로 publish** | POJO 없이 자유 형태. Connect SMT 로 field mapping. | 서비스마다 로그 구조가 달라서 공통화 불가한 경우 |
 
-**본 설계 채택: 방식 A** — 이유:
+**본 설계 채택: 방식 A** - 이유:
 - SI 공통 플랫폼 특성상 모든 서비스가 `kafka-common-lib` 를 사용 → POJO 강제 가능
 - 로그 스키마 변경이 PR 리뷰를 거쳐 추적됨 (Connect 설정만 바꾸면 추적 어려움)
 - Connect 는 단순 JDBC sink 역할만 → SMT 복잡도 최소화
@@ -341,7 +341,7 @@ dependencies {
 ```
 
 ```yaml
-# application.yml — Soft 설정만 오버라이드
+# application.yml - Soft 설정만 오버라이드
 kafka:
   bootstrap-servers: kafka-broker:9092
   producer:
@@ -353,7 +353,7 @@ kafka:
 
 ---
 
-## 10. log-service 전환 검토 — 향후 방향성 {#10-log-service-전환-검토-향후-방향성}
+## 10. log-service 전환 검토 - 향후 방향성 {#10-log-service-전환-검토-향후-방향성}
 
 > **배경**: Aiven JDBC Connector가 Confluent Hub 미등록, 릴리즈 아티팩트 지연, 단일 기업 의존 등의 운영 리스크를 안고 있다.  
 > Kafka Connect 자체를 걷어내고 전용 `log-service`를 두는 방향으로의 전환을 검토한다.
@@ -401,7 +401,7 @@ PostgreSQL (system_log 테이블)
 | 코드 제어권 | SMT로 제한적 변환만 가능 | **전면 제어** (필터·변환·재처리 로직 자유) |
 | 멱등성 처리 | Connect 내장 (offset 기반) | **@IdempotentConsumer** (기존 패턴 재사용) |
 | 테스트 용이성 | Connect 환경 통째로 필요 | Testcontainers로 단위 테스트 가능 |
-| kafka-common-lib 활용 | 불가 | **가능** — 공통 패턴 그대로 사용 |
+| kafka-common-lib 활용 | 불가 | **가능** - 공통 패턴 그대로 사용 |
 | 추가 인프라 | Kafka Connect Worker 컨테이너 | log-service 컨테이너 (기존 패턴과 동일) |
 
 ### 전환 시 작업 범위
@@ -427,16 +427,16 @@ log-service로 전환하는 경우:
 
 ## 참고 (출처)
 
-- [apache/kafka — Docker Hub](https://hub.docker.com/r/apache/kafka)
-- [provectuslabs/kafka-ui — GitHub](https://github.com/provectuslabs/kafka-ui)
-- [sonatype/nexus3 — Docker Hub](https://hub.docker.com/r/sonatype/nexus3)
-- [Spring Kafka — Reference Documentation](https://docs.spring.io/spring-kafka/reference/)
-- [Spring AOP — Reference Documentation](https://docs.spring.io/spring-framework/reference/core/aop.html)
+- [apache/kafka - Docker Hub](https://hub.docker.com/r/apache/kafka)
+- [provectuslabs/kafka-ui - GitHub](https://github.com/provectuslabs/kafka-ui)
+- [sonatype/nexus3 - Docker Hub](https://hub.docker.com/r/sonatype/nexus3)
+- [Spring Kafka - Reference Documentation](https://docs.spring.io/spring-kafka/reference/)
+- [Spring AOP - Reference Documentation](https://docs.spring.io/spring-framework/reference/core/aop.html)
 - [Confluent JDBC Sink Connector](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
 
 ### 본 사이트 내 관련 문서
 
 - [3. Topic 설계](../concept/3_topic_design.md)
 - [5. Message Format 설계](../concept/5_message_format.md)
-- [Kafka Connect — 개념](../connect/1_concept.md)
-- [Kafka Connect — DB Sink Q&A](../connect/3_db_sink_qna.md)
+- [Kafka Connect - 개념](../connect/1_concept.md)
+- [Kafka Connect - DB Sink Q&A](../connect/3_db_sink_qna.md)
