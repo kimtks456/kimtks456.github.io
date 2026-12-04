@@ -63,7 +63,69 @@ pre code {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* 활성 메뉴 항목 강조 */
+.book-search input:required + .book-search-spinner {
+  display: none;
+}
+
+.book-filetree ul {
+  padding-inline-start: 1em;
+}
+
+.book-filetree {
+  > li + li {
+    margin-block-start: 0.4rem;
+  }
+
+  > li > a,
+  > li > label {
+    font-weight: 700;
+  }
+
+  > li > ul > li > a,
+  > li > ul > li > label {
+    font-weight: 600;
+  }
+
+  > li > ul > li > ul {
+    border-inline-start: 1px solid var(--gray-200);
+  }
+}
+
+.book-menu .book-filetree a.active {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.book-toc a {
+  overflow-wrap: anywhere;
+}
+
+.book-menu #book-search-results:has(> li) {
+  margin-block-start: 0.375rem;
+  padding: 0.25rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  scrollbar-color: var(--gray-500) var(--body-background);
+  background: var(--body-background);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+
+  > li > a {
+    padding-inline: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  > li > small {
+    padding-inline: 0.5rem;
+  }
+
+  > li[aria-selected="true"],
+  > li:focus-within {
+    background: var(--gray-100);
+    box-shadow: inset 2px 0 var(--color-link);
+  }
+}
+
 .book-space-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -98,9 +160,7 @@ pre code {
   padding-inline-start: 0.5rem;
 }
 
-/* 사이드바 카테고리(메뉴 항목 전체)를 bold로 */
-.book-menu a,
-.book-menu label {
+.book-space-switch a {
   font-weight: 600;
 }
 
