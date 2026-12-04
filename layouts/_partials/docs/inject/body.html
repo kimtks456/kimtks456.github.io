@@ -1,3 +1,6 @@
+{{ if partial "docs/toc-show" . }}
+<label for="toc-control" class="book-toc-backdrop hidden" aria-hidden="true"></label>
+{{ end }}
 <script>
 (() => {
   const toc = document.querySelector(".book-toc .book-toc-content");

@@ -40,6 +40,18 @@
       showHeader();
     }
   });
-  menu.addEventListener("change", showHeader);
-  toc.addEventListener("change", showHeader);
+  menu.addEventListener("change", () => {
+    if (menu.checked) toc.checked = false;
+    showHeader();
+  });
+  toc.addEventListener("change", () => {
+    if (toc.checked) menu.checked = false;
+    showHeader();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toc.checked) {
+      toc.checked = false;
+      showHeader();
+    }
+  });
 })();
