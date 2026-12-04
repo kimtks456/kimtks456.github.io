@@ -1,6 +1,12 @@
+{{ $spaces := hugo.Data.wiki_spaces }}
+{{ $current := (index $spaces 0).id }}
+{{ range $spaces }}
+  {{ if eq .section $.Section }}{{ $current = .id }}{{ end }}
+{{ end }}
+{{ $spaceMenu := dict "Spaces" $spaces "Current" $current "Page" . }}
 <nav>
 {{ partial "docs/brand" . }}
-{{ partial "docs/space-switch" . }}
+{{ partial "docs/space-switch" $spaceMenu }}
 {{ partial "docs/search" . }}
 {{ if hugo.IsMultilingual }}
   {{ partial "docs/languages" . }}
@@ -8,10 +14,11 @@
 
 {{ partial "docs/inject/menu-before" . }}
 {{ partial "docs/menu-hugo" (dict "Page" .Page "Menu" .Site.Menus.before) }}
-{{ partial "docs/menu-filetree" . }}
+{{ partial "docs/menu-filetree" $spaceMenu }}
 {{ partial "docs/menu-hugo" (dict "Page" .Page "Menu" .Site.Menus.after) }}
 {{ partial "docs/inject/menu-after" . }}
 </nav>
+<script defer src="{{ (resources.Get "space-menu.js" | resources.Fingerprint).RelPermalink }}"></script>
 
 {{ $script := resources.Get "menu-reset.js" | resources.Minify }}
 {{ with $script.Content }}

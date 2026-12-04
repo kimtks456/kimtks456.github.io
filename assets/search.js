@@ -30,11 +30,23 @@
   }
 
   input.addEventListener('focus', init);
-  const personalRoot = document.querySelector(".book-space-switch a:last-child")?.pathname;
-  const personal = personalRoot && window.location.pathname.startsWith(personalRoot);
-  const scopeLabel = personal ? "개인 글 검색" : "기술 문서 검색";
+  const switcher = document.querySelector(".book-space-switch");
+  let searchRoot;
+  function updateScope() {
+    const active = switcher?.querySelector('button[aria-pressed="true"]');
+    searchRoot = active?.dataset.searchRoot;
+    if (active) {
+      input.setAttribute("aria-label", active.dataset.searchLabel);
+      results.setAttribute("aria-label", active.dataset.searchLabel);
+    }
+  }
   input.placeholder = "검색";
-  input.setAttribute("aria-label", scopeLabel);
+  updateScope();
+  switcher?.addEventListener("book-space-change", () => {
+    updateScope();
+    input.value = "";
+    input.dispatchEvent(new Event("input"));
+  });
   input.addEventListener('input', () => {
     if (window.bookSearchIndex) search();
     else if (input.value.trim()) init();
@@ -91,10 +103,7 @@
         failure = "invalid";
         if (!Array.isArray(pages)) throw new Error("Invalid search data");
         failure = "setup";
-        const scoped = personalRoot
-          ? pages.filter(page => new URL(page.href, location.href).pathname.startsWith(personalRoot) === personal)
-          : pages;
-        window.bookSearchIndex = new Fuse(scoped, indexConfig);
+        window.bookSearchIndex = new Fuse(pages, indexConfig);
       })
       .catch(() => {
         input.dataset.searchError = failure;
@@ -114,7 +123,9 @@
       return;
     }
 
-    const searchHits = window.bookSearchIndex.search(input.value).slice(0,10);
+    const searchHits = window.bookSearchIndex.search(input.value)
+        .filter(hit => !searchRoot || new URL(hit.item.href, location.href).pathname.startsWith(searchRoot))
+        .slice(0, 10);
     searchHits.forEach(function (page) {
       const li = element('<li><a href></a><small></small></li>');
       const a = li.querySelector('a'), small = li.querySelector('small');

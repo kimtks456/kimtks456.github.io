@@ -1,0 +1,9 @@
+- id: tech
+  section: docs
+  label: 기술
+  searchLabel: 기술 문서 검색
+- id: personal
+  section: personal
+  label: 개인
+  searchLabel: 개인 글 검색
+  homeLabel: 개인 홈

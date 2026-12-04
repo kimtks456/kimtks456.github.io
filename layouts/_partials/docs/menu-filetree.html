@@ -1,18 +1,17 @@
-{{ $bookSection := default "docs" .Site.Params.BookSection }}
-{{ if eq $bookSection "*" }}
-  {{ $bookSection = "/" }}{{/* Backward compatibility */}}
-{{ end }}
-
-{{ if eq .Section "personal" }}
-  {{ $bookSection = "/personal" }}
-{{ end }}
-
-{{ with .Site.GetPage $bookSection }}
-  {{ template "book-section-children" (dict "Section" . "CurrentPage" $ "Root" true) }}
+{{ range .Spaces }}
+  {{ $space := . }}
+  {{ with $.Page.Site.GetPage (printf "/%s" $space.section) }}
+    <div id="book-space-{{ $space.id }}" data-space-panel{{ if ne $space.id $.Current }} hidden{{ end }}>
+      {{ template "book-section-children" (dict "Section" . "CurrentPage" $.Page "Root" true "HomeLabel" $space.homeLabel) }}
+    </div>
+  {{ end }}
 {{ end }}
 
 {{ define "book-section-children" }}{{/* (dict "Section" .Section "CurrentPage" .CurrentPage) */}}
   <ul{{ if .Root }} class="book-filetree"{{ end }}>
+    {{ with .HomeLabel }}
+      <li><a href="{{ $.Section.RelPermalink }}"{{ if eq $.Section $.CurrentPage }} class="active" aria-current="page"{{ end }}>{{ . }}</a></li>
+    {{ end }}
     {{ range (where .Section.Pages "Params.bookHidden" "ne" true) }}
       {{ if .IsSection }}
         <li {{- if .Params.BookFlatSection }} class="book-section-flat" {{ end -}}>

@@ -1,7 +1,11 @@
-{{ $personal := eq .Section "personal" }}
+{{ $current := .Current }}
 <div class="book-space-switch" role="group" aria-label="위키 공간">
-  <a href="{{ .Site.Home.RelPermalink }}"{{ if not $personal }} aria-current="true"{{ end }}>기술</a>
-  {{ with .Site.GetPage "/personal" }}
-    <a href="{{ .RelPermalink }}"{{ if $personal }} aria-current="true"{{ end }}>개인</a>
+  {{ range .Spaces }}
+    {{ $space := . }}
+    {{ with $.Page.Site.GetPage (printf "/%s" .section) }}
+    <button type="button" data-space="{{ $space.id }}" data-search-root="{{ .RelPermalink }}"
+      data-search-label="{{ $space.searchLabel }}" aria-controls="book-space-{{ $space.id }}"
+      aria-pressed="{{ eq $space.id $current }}">{{ $space.label }}</button>
+    {{ end }}
   {{ end }}
 </div>
