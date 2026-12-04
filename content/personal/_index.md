@@ -1,6 +1,7 @@
 ---
 title: "개인"
 type: docs
+bookSearchExclude: true
 ---
 
 ## San Kim의 개인 공간
