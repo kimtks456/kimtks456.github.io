@@ -363,6 +363,99 @@ pre code {
   }
 }
 
+.markdown table:has(.reading-insight-note) {
+  display: table;
+  width: 100%;
+
+  th,
+  td {
+    padding-inline: 0.625rem;
+    vertical-align: top;
+  }
+
+  th:first-child,
+  td:first-child {
+    min-width: 0;
+  }
+
+  th:not(:nth-child(4)),
+  td:not(:nth-child(4)) {
+    white-space: nowrap;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    white-space: normal;
+    width: 22%;
+  }
+
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 100%;
+  }
+
+  @media screen and (max-width: $mobile-breakpoint) {
+    display: block;
+
+    td:nth-child(2) { min-width: 7rem; }
+    td:nth-child(4) { min-width: 13rem; }
+  }
+}
+
+.markdown .reading-insight-note {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  details {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    line-height: 1;
+  }
+
+  summary {
+    display: grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--color-visited-link);
+    font-size: 0.7rem;
+  }
+
+  summary::before {
+    content: none;
+  }
+
+  .reading-insight-tooltip {
+    display: none;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: max-content;
+    max-width: 9rem;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    background: var(--body-background);
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  &:hover .reading-insight-tooltip,
+  &:focus-within .reading-insight-tooltip,
+  details[open] + .reading-insight-tooltip {
+    display: block;
+  }
+}
+
 /* 페이지 상단 작성일 / 최종 수정일 메타 블록 */
 .book-page-meta {
   display: flex;
